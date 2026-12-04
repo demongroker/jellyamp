@@ -6,6 +6,12 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.18] - 2026-12-04
+
+### Changed
+- **Launcher icon moved to the cosmic house palette.** Deep void base, indigo–violet nebula and a
+  luminous violet jelly bell; monochrome layer and legacy mipmaps regenerated to match.
+
 ## [1.2.17] - 2026-12-04
 
 ### Changed
