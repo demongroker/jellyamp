@@ -318,7 +318,14 @@ class _LyricsViewState extends ConsumerState<LyricsView> with WidgetsBindingObse
 
       return LayoutBuilder(
         builder: (context, constraints) {
-          return Padding(
+          return Stack(
+            children: [
+              // Blurred album art behind the lyrics: the page reads as part of the
+              // player instead of a plain text list.
+              const Positioned.fill(
+                child: BlurredPlayerScreenBackground(opacityFactor: 0.9),
+              ),
+              Padding(
             padding: const EdgeInsets.only(left: 20.0, right: 12.0),
             child: Stack(
               children: [
@@ -437,6 +444,8 @@ class _LyricsViewState extends ConsumerState<LyricsView> with WidgetsBindingObse
                   ),
               ],
             ),
+          ),
+            ],
           );
         },
       );
@@ -465,8 +474,17 @@ class _LyricLine extends ConsumerWidget {
       letterSpacing: -0.4,
       fontSize: lyricsFontSizeToSize(ref.watch(finampSettingsProvider.lyricsFontSize)).toDouble(),
     );
-    final currentLineStyle = unSyncedStyle;
-    final lowlightStyle = unSyncedStyle.copyWith(color: Colors.grey);
+    // The active line is the thing you look at: slightly larger and bold, so the eye
+    // finds it without the list moving.
+    final currentLineStyle = unSyncedStyle.copyWith(
+      fontWeight: FontWeight.w700,
+      fontSize: unSyncedStyle.fontSize! * 1.12,
+      height: 1.25,
+    );
+    // Neighbours recede instead of being greyed out to a dead colour.
+    final lowlightStyle = unSyncedStyle.copyWith(
+      color: (unSyncedStyle.color ?? Colors.white).withOpacity(0.42),
+    );
     // ensure we use a highlight color that has decent contrast against the non-cue current line text color
     final highlightColor =
         Theme.of(context).colorScheme.primary.contrastAgainst(currentLineStyle.color!) < 1.25
