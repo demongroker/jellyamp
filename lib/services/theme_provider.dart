@@ -365,9 +365,35 @@ ColorScheme getGrayTheme(Brightness brightness) {
   );
 }
 
-final defaultThemeDark = ColorScheme.fromSeed(seedColor: const Color(0xFFD4AF37), brightness: Brightness.dark);
+/// Cosmic house palette — one seed, every screen follows it.
+/// Void base, indigo surfaces, violet accent, crimson as the hot tertiary.
+const cosmicVoid = Color(0xFF05040A);
+const cosmicDeep = Color(0xFF0C0E1B);
+const cosmicSurface = Color(0xFF181F3B);
+const cosmicSeed = Color(0xFF8B6BD1);
+const cosmicCrimson = Color(0xFFCF4350);
 
-final defaultThemeLight = ColorScheme.fromSeed(seedColor: const Color(0xFFD4AF37), brightness: Brightness.light);
+ColorScheme _cosmicScheme(Brightness brightness) {
+  final base = ColorScheme.fromSeed(
+    seedColor: cosmicSeed,
+    brightness: brightness,
+    dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+  );
+  if (brightness == Brightness.light) return base;
+  return base.copyWith(
+    surface: cosmicSurface,
+    surfaceContainerLowest: cosmicVoid,
+    surfaceContainerLow: cosmicDeep,
+    surfaceContainer: const Color(0xFF101530),
+    surfaceContainerHigh: const Color(0xFF1B2242),
+    surfaceContainerHighest: const Color(0xFF232C55),
+    tertiary: cosmicCrimson,
+  );
+}
+
+final defaultThemeDark = _cosmicScheme(Brightness.dark);
+
+final defaultThemeLight = _cosmicScheme(Brightness.light);
 
 ColorScheme getDefaultTheme(Brightness brightness) =>
     brightness == Brightness.dark ? defaultThemeDark : defaultThemeLight;

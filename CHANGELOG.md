@@ -6,6 +6,14 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.19] - 2026-12-04
+
+### Changed
+- **The whole app now uses the cosmic palette.** The theme was seeded from the old gold brand colour,
+  which Material turned into purple-to-orange across the UI. It is now seeded from cosmic violet, with
+  void/indigo surfaces and crimson as the tertiary accent — so the app matches its launcher icon.
+  Accent-from-artwork remains available as a setting for anyone who prefers album-driven colour.
+
 ## [1.2.18] - 2026-12-04
 
 ### Changed
