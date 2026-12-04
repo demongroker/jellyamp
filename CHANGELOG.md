@@ -6,6 +6,16 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.17] - 2026-12-04
+
+### Changed
+- **Cosmic launcher icon.** The adaptive icon is a nebula background layer with a glowing
+  jelly-bell-and-equaliser foreground, a monochrome layer for Android 13 themed icons, and legacy
+  mipmaps regenerated at every density.
+- **Redesigned lyrics page.** Blurred album art sits behind the lyrics, the active line is bold and
+  slightly larger, and neighbouring lines are dimmed instead of flat grey. Scrolling, tap-to-seek and
+  cue highlighting are unchanged.
+
 ## [1.2.9] - 2026-11-22
 
 ### Changed
