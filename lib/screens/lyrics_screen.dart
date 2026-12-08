@@ -126,8 +126,7 @@ class _LyricsScreenContentState extends ConsumerState<_LyricsScreenContent> {
                 ),
               ),
           ],
-        )
-            : null,
+        ),
         // Required for sleep timer input
         resizeToAvoidBottomInset: false,
         extendBodyBehindAppBar: true,

@@ -6,6 +6,13 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.25] - 2026-12-08
+
+### Changed
+- **Fewer buttons on the phone.** The header search icon is gone (the bottom bar has
+  Search), the floating Shuffle button is gone (same reason, and it covered the last row),
+  and the title no longer pretends to open a menu that does not exist on this screen.
+
 ## [1.2.24] - 2026-12-08
 
 ### Changed

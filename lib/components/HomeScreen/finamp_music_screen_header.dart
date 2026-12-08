@@ -245,7 +245,9 @@ class FinampMusicScreenHeader extends ConsumerWidget implements PreferredSizeWid
                 ] else ...[
                   Expanded(
                     child: GestureDetector(
-                      onTap: openMenu,
+                      // No drawer lives on this screen, so a tap on the title did
+                      // nothing. Only keep it as a menu trigger on wide layouts.
+                      onTap: MediaQuery.widthOf(context) > 700 ? openMenu : null,
                       child: FutureBuilder(
                         future: PackageInfo.fromPlatform(),
                         builder: (context, asyncSnapshot) {
@@ -271,7 +273,10 @@ class FinampMusicScreenHeader extends ConsumerWidget implements PreferredSizeWid
                         refreshTab();
                       },
                     ),
-                  if (singleTabConfig == null || singleTabConfig?.base is TabsHomeSection)
+                  // The phone bottom bar owns Search now; a second search icon here
+                  // was one control too many.
+                  if ((singleTabConfig == null || singleTabConfig?.base is TabsHomeSection) &&
+                      MediaQuery.widthOf(context) > 700)
                     IconButtonWithSemantics(
                       label: context.l10n.search,
                       icon: TablerIcons.search,

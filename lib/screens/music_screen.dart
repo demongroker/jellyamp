@@ -97,7 +97,7 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
   /// Shuffle every song in the library right now — the one thing this bar is for.
   Future<void> _shuffleEverything() async {
     try {
-      await _audioServiceHelper.shuffleAll();
+      await _audioServiceHelper.shuffleAll(onlyShowFavorites: false);
     } catch (e) {
       GlobalSnackbar.error(e);
     }
@@ -171,6 +171,9 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
   }
 
   FloatingActionButton? getFloatingActionButton(List<ContentType> sortedTabs) {
+    // On phones Shuffle lives in the bottom bar, so the floating button only
+    // repeated it (and covered the last row of the list).
+    if (MediaQuery.widthOf(context) < 700) return null;
     final currentTab = sortedTabs.elementAt(_tabController!.index);
     // Show the floating action button only on the albums, artists, generes and tracks tab.
     if (_tabController!.index == sortedTabs.indexOf(ContentType.tracks)) {
@@ -315,6 +318,8 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
           children: [
             // Phone navigation: three destinations instead of a tab strip plus a menu
             // button. Wide layouts keep the rail, so this only shows on narrow screens.
+            // The mini player always sits above the bar, never underneath it.
+            NowPlayingBar(),
             if (MediaQuery.sizeOf(context).width < 700)
               NavigationBar(
                 height: 64,
@@ -335,7 +340,6 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
                   ),
                 ],
               ),
-            NowPlayingBar(),
           ],
         ),
         floatingActionButton: Padding(
