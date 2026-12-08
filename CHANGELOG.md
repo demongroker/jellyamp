@@ -6,6 +6,17 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.24] - 2026-12-08
+
+### Changed
+- **Lyrics now fill the screen.** Opening lyrics hides the app bar and the transport
+  controls and goes edge-to-edge; a ⌄ chip closes the page and the expand icon brings the
+  player back. The current line sits centred with the album prelude shrunk to fit.
+- **Karaoke highlighting on every synced line.** Lines that arrive without word timings
+  are now split into per-word timings from their own duration, and each word fills
+  letter-by-letter as it is sung, in the accent colour with a soft glow — so plain LRC
+  files animate like the word-synced ones instead of snapping on line by line.
+
 ## [1.2.23] - 2026-12-08
 
 ### Changed

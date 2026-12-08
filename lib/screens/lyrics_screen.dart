@@ -16,6 +16,7 @@ import 'package:finamp/services/music_player_background_task.dart';
 import 'package:finamp/services/progress_state_stream.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:flutter_to_airplay/flutter_to_airplay.dart';
@@ -52,6 +53,23 @@ class _LyricsScreenContent extends ConsumerStatefulWidget {
 }
 
 class _LyricsScreenContentState extends ConsumerState<_LyricsScreenContent> {
+  // Lyrics get the whole screen by default: no app bar, no transport controls.
+  // The chevron in the top-left goes back, the icon on the right brings the player
+  // controls back down.
+  bool _fullScreen = true;
+
+  @override
+  void initState() {
+    super.initState();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  }
+
+  @override
+  void dispose() {
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     double toolbarHeight = 53;
@@ -77,7 +95,7 @@ class _LyricsScreenContentState extends ConsumerState<_LyricsScreenContent> {
         }
       },
       child: Scaffold(
-        appBar: AppBar(
+        appBar: _fullScreen ? null : AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
           // Disable tint/shadow when content is scrolled under the app bar
@@ -87,6 +105,17 @@ class _LyricsScreenContentState extends ConsumerState<_LyricsScreenContent> {
           title: PlayerScreenAppBarTitle(maxLines: maxLines),
           leading: FinampAppBarBackButton(dismissDirection: AxisDirection.left),
           actions: [
+            IconButton(
+              onPressed: () {
+                FeedbackHelper.feedback(FeedbackType.selection);
+                setState(() {
+                  _fullScreen = true;
+                });
+                SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+              },
+              icon: const Icon(TablerIcons.arrows_minimize),
+              tooltip: 'Full screen lyrics',
+            ),
             if (Platform.isIOS)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8.0),
@@ -97,15 +126,55 @@ class _LyricsScreenContentState extends ConsumerState<_LyricsScreenContent> {
                 ),
               ),
           ],
-        ),
+        )
+            : null,
         // Required for sleep timer input
         resizeToAvoidBottomInset: false,
         extendBodyBehindAppBar: true,
         body: Stack(
           children: [
             if (ref.watch(finampSettingsProvider.useCoverAsBackground)) const BlurredPlayerScreenBackground(),
+            if (_fullScreen)
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                    child: Row(
+                      children: [
+                        IconButton(
+                          iconSize: 26,
+                          onPressed: () => Navigator.of(context).maybePop(),
+                          icon: const Icon(TablerIcons.chevron_down),
+                          color: Theme.of(context).textTheme.bodyLarge?.color,
+                          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                        ),
+                        Expanded(
+                          child: PlayerScreenAppBarTitle(maxLines: 1),
+                        ),
+                        IconButton(
+                          iconSize: 26,
+                          onPressed: () {
+                            FeedbackHelper.feedback(FeedbackType.selection);
+                            setState(() {
+                              _fullScreen = false;
+                            });
+                            SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+                          },
+                          icon: const Icon(TablerIcons.arrows_maximize),
+                          color: Theme.of(context).textTheme.bodyLarge?.color,
+                          tooltip: 'Show player controls',
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             SafeArea(
-              minimum: EdgeInsets.only(top: toolbarHeight),
+              minimum: EdgeInsets.only(top: _fullScreen ? 0 : toolbarHeight),
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   controller.setSize(
@@ -114,12 +183,12 @@ class _LyricsScreenContentState extends ConsumerState<_LyricsScreenContent> {
                     ref,
                   );
                   if (controller.useLandscape) {
-                    return const LyricsView();
+                    return LyricsView(fullScreen: _fullScreen);
                   } else {
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        const Expanded(child: LyricsView()),
+                        Expanded(child: LyricsView(fullScreen: _fullScreen)),
                         SimpleGestureDetector(
                           onVerticalSwipe: (direction) {
                             if (direction == SwipeDirection.up) {
@@ -129,13 +198,15 @@ class _LyricsScreenContentState extends ConsumerState<_LyricsScreenContent> {
                               }
                             }
                           },
-                          child: Column(
-                            children: [
-                              TrackNameContent(controller),
-                              ControlArea(controller),
-                              const SizedBox(height: 12),
-                            ],
-                          ),
+                          child: _fullScreen
+                              ? const SizedBox.shrink()
+                              : Column(
+                                  children: [
+                                    TrackNameContent(controller),
+                                    ControlArea(controller),
+                                    const SizedBox(height: 12),
+                                  ],
+                                ),
                         ),
                       ],
                     );
@@ -151,7 +222,11 @@ class _LyricsScreenContentState extends ConsumerState<_LyricsScreenContent> {
 }
 
 class LyricsView extends ConsumerStatefulWidget {
-  const LyricsView({super.key});
+  const LyricsView({super.key, this.fullScreen = false});
+
+  /// Full-screen lyrics sit right at the top of the page, so the album prelude and
+  /// the leading gap shrink to keep the current line vertically centred.
+  final bool fullScreen;
 
   @override
   ConsumerState createState() => _LyricsViewState();
@@ -360,15 +435,15 @@ class _LyricsViewState extends ConsumerState<LyricsView> with WidgetsBindingObse
                               child:
                                   ref.watch(finampSettingsProvider.showLyricsScreenAlbumPrelude)
                                       ? SizedBox(
-                                        height: constraints.maxHeight * 0.65,
+                                        height: constraints.maxHeight * (widget.fullScreen ? 0.45 : 0.65),
                                         child: Center(
                                           child: SizedBox(
-                                            height: constraints.maxHeight * 0.55,
+                                            height: constraints.maxHeight * (widget.fullScreen ? 0.4 : 0.55),
                                             child: const PlayerScreenAlbumImage(),
                                           ),
                                         ),
                                       )
-                                      : SizedBox(height: constraints.maxHeight * 0.2),
+                                      : SizedBox(height: constraints.maxHeight * (widget.fullScreen ? 0.3 : 0.2)),
                             );
                           } else if (rawIndex == lyricLines.length + 1) {
                             // build footer
@@ -383,6 +458,9 @@ class _LyricsViewState extends ConsumerState<LyricsView> with WidgetsBindingObse
                               child: _LyricLine(
                                 lineNumber: index,
                                 line: line,
+                                nextLineStartTicks: index + 1 < lyricLines.length
+                                    ? lyricLines[index + 1].start
+                                    : null,
                                 onTap: () async {
                                   // Seek to the start of the line + 1 millisecond to account for player inaccuracy
                                   await GetIt.instance<MusicPlayerBackgroundTask>().seek(
@@ -458,8 +536,54 @@ class _LyricLine extends ConsumerWidget {
   final VoidCallback? onTap;
   final int lineNumber;
   final ValueNotifier<int?> currentLineNumberNotifier;
+  final int? nextLineStartTicks;
 
-  const _LyricLine({required this.line, required this.lineNumber, required this.currentLineNumberNotifier, this.onTap});
+  const _LyricLine({
+    required this.line,
+    required this.lineNumber,
+    required this.currentLineNumberNotifier,
+    this.onTap,
+    this.nextLineStartTicks,
+  });
+
+  /// Word-level timing: use the cues the server sent, and when a line is only
+  /// synced as a whole (plain LRC), spread it across its words by word length so
+  /// the karaoke sweep still runs instead of the line snapping on at once.
+  List<LyricLineCue> _cuesForLine() {
+    final serverCues = line.cues;
+    if (serverCues != null && serverCues.isNotEmpty) return serverCues;
+    final text = line.text;
+    final start = line.start;
+    final next = nextLineStartTicks;
+    if (text == null || text.trim().isEmpty || start == null || next == null) return const [];
+    final startMicros = start ~/ 10;
+    final endMicros = next ~/ 10;
+    if (endMicros <= startMicros) return const [];
+
+    final words = RegExp(r'\S+').allMatches(text).toList();
+    if (words.isEmpty) return const [];
+    final totalChars = words.fold<int>(0, (sum, m) => sum + (m.end - m.start));
+    if (totalChars <= 0) return const [];
+
+    final span = endMicros - startMicros;
+    final cues = <LyricLineCue>[];
+    var consumed = 0;
+    for (final word in words) {
+      final length = word.end - word.start;
+      final cueStart = startMicros + (span * consumed) ~/ totalChars;
+      consumed += length;
+      final cueEnd = startMicros + (span * consumed) ~/ totalChars;
+      cues.add(
+        LyricLineCue(
+          position: word.start,
+          start: cueStart * 10,
+          endPosition: word.end,
+          end: cueEnd * 10,
+        ),
+      );
+    }
+    return cues;
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -491,7 +615,13 @@ class _LyricLine extends ConsumerWidget {
             ? jellyfinBlueColor
             : Theme.of(context).colorScheme.primary;
     // final cueHighlightStyle = currentLineStyle.copyWith(color: Theme.of(context).colorScheme.primary);
-    final cueHighlightStyle = currentLineStyle.copyWith(color: highlightColor);
+    final cueHighlightStyle = currentLineStyle.copyWith(
+      color: highlightColor,
+      fontWeight: FontWeight.w800,
+      shadows: [
+        Shadow(color: highlightColor.withOpacity(0.45), blurRadius: 14),
+      ],
+    );
     final cueGreyStyle = currentLineStyle.copyWith(color: Colors.white);
     final cueFadeStyle = currentLineStyle.copyWith(
       color: Color.alphaBlend(highlightColor.withOpacity(0.6), Colors.white),
@@ -524,6 +654,7 @@ class _LyricLine extends ConsumerWidget {
             Expanded(
               child: _LyricLineText(
                 line: line,
+                cues: _cuesForLine(),
                 lineNumber: lineNumber,
                 currentLineNumberNotifier: currentLineNumberNotifier,
                 lowlightStyle: lowlightStyle,
@@ -543,6 +674,7 @@ class _LyricLine extends ConsumerWidget {
 
 class _LyricLineText extends ConsumerStatefulWidget {
   final LyricLine line;
+  final List<LyricLineCue> cues;
   final int lineNumber;
   final ValueNotifier<int?> currentLineNumberNotifier;
   final TextStyle lowlightStyle;
@@ -552,11 +684,12 @@ class _LyricLineText extends ConsumerStatefulWidget {
   final TextStyle cueFadeStyle;
   final TextStyle cueHighlightStyle;
 
-  bool get _useCues => line.cues != null && line.cues!.isNotEmpty;
+  bool get _useCues => cues.isNotEmpty;
   bool get _isSynced => line.start != null;
 
   const _LyricLineText({
     required this.line,
+    required this.cues,
     required this.lineNumber,
     required this.currentLineNumberNotifier,
     required this.lowlightStyle,
@@ -619,7 +752,7 @@ class _LyricLineTextState extends ConsumerState<_LyricLineText> {
     // Calculate per-letter styling by starting with cueGrey and applying highlighting
     // and fades for appropriate cues.
     List<TextStyle> letterStyles = List.filled(text.length, widget.cueGreyStyle);
-    final cueList = widget.line.cues!;
+    final cueList = widget.cues;
     for (int i = 0; i < cueList.length; i++) {
       final cue = cueList[i];
       final nextCue = i + 1 < cueList.length ? cueList[i + 1] : null;
@@ -637,8 +770,15 @@ class _LyricLineTextState extends ConsumerState<_LyricLineText> {
       final isInFadeInPeriod = currentMicros >= fadeInStartTime && !hasReachedThisCue;
 
       if (hasReachedThisCue && !hasPassedCue) {
-        // This word/segment is currently active - highlight it
-        for (int i = cue.position; i < endPosition; i++) {
+        // Karaoke sweep: fill the word letter by letter across its own duration
+        // instead of snapping the whole word on at once.
+        final totalLetters = endPosition - cue.position;
+        double progress = 1.0;
+        if (endTime != null && endTime > cue.startMicros) {
+          progress = ((currentMicros - cue.startMicros) / (endTime - cue.startMicros)).clamp(0.0, 1.0);
+        }
+        final litLetters = (totalLetters * progress).ceil().clamp(0, totalLetters);
+        for (int i = cue.position; i < cue.position + litLetters; i++) {
           letterStyles[i] = widget.cueHighlightStyle;
         }
       } else if (isInFadeInPeriod) {
