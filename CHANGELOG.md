@@ -6,6 +6,14 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.22] - 2026-12-08
+
+### Changed
+- **Phone navigation is three tabs: Home · Library · Search.** The library browsing tabs
+  (albums, artists, songs, playlists) now live behind one bottom destination, and one tap
+  on Search opens the search field instead of hunting for it in a header. Wide screens
+  keep the side rail.
+
 ## [1.2.21] - 2026-12-08
 
 ### Changed

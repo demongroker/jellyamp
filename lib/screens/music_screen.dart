@@ -86,6 +86,36 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
     });
   }
 
+  /// Which bottom destination is active: Home, Library (any browsing tab) or Search.
+  int _navIndex(List<ContentType> tabs, bool searching) {
+    if (searching) return 2;
+    final index = _tabController?.index ?? 0;
+    if (index >= 0 && index < tabs.length && tabs[index] == ContentType.home) return 0;
+    return 1;
+  }
+
+  void _onNavSelected(int destination, List<ContentType> tabs) {
+    if (destination == 2) {
+      if (!isSearching) {
+        setState(() {
+          isSearching = true;
+          final notHome = tabs.indexWhere((tab) => tab != ContentType.home);
+          if (_tabController != null && notHome >= 0) _tabController!.index = notHome;
+        });
+      }
+      return;
+    }
+    if (isSearching) _stopSearching();
+    final target = destination == 0
+        ? tabs.indexOf(ContentType.home)
+        : tabs.indexWhere((tab) => tab != ContentType.home);
+    if (_tabController != null && target >= 0) {
+      setState(() {
+        _tabController!.index = target;
+      });
+    }
+  }
+
   void _tabIndexCallback() {
     // We have to rebuild, otherwise the Action Buttons
     // in the AppBar might not get the correct current tab
@@ -266,7 +296,33 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
           textEditingController: textEditingController,
           isSearching: isSearching,
         ),
-        bottomNavigationBar: NowPlayingBar(),
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Phone navigation: three destinations instead of a tab strip plus a menu
+            // button. Wide layouts keep the rail, so this only shows on narrow screens.
+            if (MediaQuery.sizeOf(context).width < 700)
+              NavigationBar(
+                height: 64,
+                selectedIndex: _navIndex(sortedTabs.toList(), isSearching),
+                onDestinationSelected: (index) => _onNavSelected(index, sortedTabs.toList()),
+                destinations: const [
+                  NavigationDestination(
+                    icon: Icon(Icons.home_outlined),
+                    selectedIcon: Icon(Icons.home),
+                    label: 'Home',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.library_music_outlined),
+                    selectedIcon: Icon(Icons.library_music),
+                    label: 'Library',
+                  ),
+                  NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
+                ],
+              ),
+            NowPlayingBar(),
+          ],
+        ),
         floatingActionButton: Padding(
           padding: EdgeInsets.only(right: ref.watch(finampSettingsProvider.showFastScroller) ? 24.0 : 8.0),
           child: getFloatingActionButton(sortedTabs.toList()),
