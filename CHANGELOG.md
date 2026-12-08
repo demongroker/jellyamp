@@ -6,6 +6,16 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.20] - 2026-12-08
+
+### Fixed
+- **The playback time could freeze while music kept playing.** One exception while
+  translating a player event into the app's playback state cancelled that event
+  subscription for the rest of the session: the position readout, progress slider and
+  media notification froze at the last value, and synced lyrics drifted ahead because
+  they read the real player clock. Event handling is now isolated — a failed event is
+  logged and the next one still updates the UI.
+
 ## [1.2.19] - 2026-12-04
 
 ### Changed

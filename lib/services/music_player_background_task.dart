@@ -444,23 +444,36 @@ class MusicPlayerBackgroundTask extends BaseAudioHandler with SeekHandler, Queue
 
     // Propagate all events from the audio player to AudioService clients.
     int? replayQueueIndex;
-    _player.playbackEventStream.listen((event) async {
-      final playerSequence = _player.sequenceState.sequence;
-      if (playerSequence.isNotEmpty) {
-        if (event.currentIndex != replayQueueIndex) {
-          replayQueueIndex = event.currentIndex;
-          if (replayQueueIndex != null && playerSequence.elementAtOrNull(replayQueueIndex!) != null) {
-            var queueItem =
-                // event.currentIndex is based on the original sequence, not the effectiveSequence
-                playerSequence[replayQueueIndex!].tag as FinampQueueItem?;
-            if (queueItem != null) {
-              _applyVolumeNormalization(queueItem.item);
+    _player.playbackEventStream.listen(
+      (event) async {
+        // One throw in here used to kill this subscription for the rest of the session:
+        // the position readout, progress slider and media notification all froze while
+        // the audio kept playing and the lyrics kept moving on the real clock. Keep the
+        // stream alive whatever happens to a single event.
+        try {
+          final playerSequence = _player.sequenceState.sequence;
+          if (playerSequence.isNotEmpty) {
+            if (event.currentIndex != replayQueueIndex) {
+              replayQueueIndex = event.currentIndex;
+              if (replayQueueIndex != null && playerSequence.elementAtOrNull(replayQueueIndex!) != null) {
+                var queueItem =
+                    // event.currentIndex is based on the original sequence, not the effectiveSequence
+                    playerSequence[replayQueueIndex!].tag as FinampQueueItem?;
+                if (queueItem != null) {
+                  _applyVolumeNormalization(queueItem.item);
+                }
+              }
             }
           }
+          playbackState.add(_transformEvent(event));
+        } catch (e, s) {
+          _volumeNormalizationLogger.severe("playback event handling failed: $e\n$s");
         }
-      }
-      playbackState.add(_transformEvent(event));
-    });
+      },
+      onError: (Object e, StackTrace s) {
+        _volumeNormalizationLogger.severe("playback event stream error: $e\n$s");
+      },
+    );
 
     double prevIosGain = FinampSettingsHelper.finampSettings.volumeNormalizationIOSBaseGain;
     bool? prevNormActive = FinampSettingsHelper.finampSettings.volumeNormalizationActive;
@@ -1241,8 +1254,16 @@ class MusicPlayerBackgroundTask extends BaseAudioHandler with SeekHandler, Queue
     }
 
     final radioEnabled = FinampSettingsHelper.finampSettings.radioEnabled;
-    final radioActive =
-        GetIt.instance<ProviderContainer>().read(RadioServiceHelper.currentRadioAvailabilityStatusProvider).isAvailable;
+    // A provider that is not ready yet used to throw here, and that throw took the
+    // whole playback-event subscription with it (frozen position, frozen notification).
+    var radioActive = false;
+    try {
+      radioActive = GetIt.instance<ProviderContainer>()
+          .read(RadioServiceHelper.currentRadioAvailabilityStatusProvider)
+          .isAvailable;
+    } catch (_) {
+      radioActive = false;
+    }
 
     return PlaybackState(
       controls: [
@@ -1291,7 +1312,8 @@ class MusicPlayerBackgroundTask extends BaseAudioHandler with SeekHandler, Queue
             ProcessingState.buffering: AudioProcessingState.buffering,
             ProcessingState.ready: AudioProcessingState.ready,
             ProcessingState.completed: AudioProcessingState.completed,
-          }[_player.processingState]!,
+          }[_player.processingState] ??
+              AudioProcessingState.idle,
       playing: _player.playing,
       //!!! use the current player position, since there might be a delay before this event is processed.
       // Do **not** use [event.updatePosition] or [event.bufferedPosition], since that could lead to a discontinuity in the playback position (resetting to 0) and cause incorrect history entries
