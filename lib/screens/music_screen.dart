@@ -88,14 +88,28 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
 
   /// Which bottom destination is active: Home, Library (any browsing tab) or Search.
   int _navIndex(List<ContentType> tabs, bool searching) {
-    if (searching) return 2;
+    if (searching) return 1;
     final index = _tabController?.index ?? 0;
     if (index >= 0 && index < tabs.length && tabs[index] == ContentType.home) return 0;
-    return 1;
+    return 0;
+  }
+
+  /// Shuffle every song in the library right now — the one thing this bar is for.
+  Future<void> _shuffleEverything() async {
+    try {
+      await _audioServiceHelper.shuffleAll();
+    } catch (e) {
+      GlobalSnackbar.error(e);
+    }
   }
 
   void _onNavSelected(int destination, List<ContentType> tabs) {
     if (destination == 2) {
+      // Action, not a place: the bar snaps back to where you were.
+      _shuffleEverything();
+      return;
+    }
+    if (destination == 1) {
       if (!isSearching) {
         setState(() {
           isSearching = true;
@@ -306,18 +320,19 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
                 height: 64,
                 selectedIndex: _navIndex(sortedTabs.toList(), isSearching),
                 onDestinationSelected: (index) => _onNavSelected(index, sortedTabs.toList()),
+                // Search and Shuffle are what this library is actually used for, so they
+                // are the two thumb-reachable actions. Library browsing stays in the header.
                 destinations: const [
                   NavigationDestination(
                     icon: Icon(Icons.home_outlined),
                     selectedIcon: Icon(Icons.home),
                     label: 'Home',
                   ),
-                  NavigationDestination(
-                    icon: Icon(Icons.library_music_outlined),
-                    selectedIcon: Icon(Icons.library_music),
-                    label: 'Library',
-                  ),
                   NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
+                  NavigationDestination(
+                    icon: Icon(TablerIcons.arrows_shuffle),
+                    label: 'Shuffle',
+                  ),
                 ],
               ),
             NowPlayingBar(),

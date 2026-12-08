@@ -6,6 +6,14 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.23] - 2026-12-08
+
+### Changed
+- **The bottom bar is now Home · Search · Shuffle.** Search and Shuffle are the two things
+  you actually reach for, so they get thumb space; Shuffle starts a shuffled queue of the
+  whole library in one tap and the bar stays where it was. Album/artist browsing is still
+  in the header tabs.
+
 ## [1.2.22] - 2026-12-08
 
 ### Changed
