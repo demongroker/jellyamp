@@ -1,5 +1,5 @@
 name: finamp
-description: Jellyamp — Jellyfin music player (demongroker fork of Finamp)
+description: Jellyamp — Jellyfin music player
 
 # The following line prevents the package from being accidentally published to
 # pub.dev using `pub publish`. This is preferred for private packages.
@@ -15,7 +15,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.2.20+161
+version: 1.2.21+162
 environment:
   sdk: '>=3.7.0 <4.0.0'
 
@@ -256,7 +256,8 @@ flutter_launcher_icons:
   ios: true
   image_path: "assets/icon/icon_combined.png"
   adaptive_icon_foreground: "assets/icon/icon_foreground.png"
-  adaptive_icon_background: "#0B0F14"
+  adaptive_icon_background: "assets/icon/icon_background.png"
+  adaptive_icon_monochrome: "assets/icon/icon_monochrome.png"
   remove_alpha_ios: true
   macos:
     generate: true

@@ -7,7 +7,7 @@
     "@startupErrorTitle": {
         "description": "The title for the error screen that shows when startup fails."
     },
-    "about": "אודות Finamp",
+    "about": "אודות Jellyamp",
     "@about": {
         "description": "Label for the about/info button on the settings screen"
     },
@@ -17,13 +17,13 @@
     },
     "aboutContributionLink": "תרמו לFinamp בGithub:",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the Jellyamp GitHub repository, shown in the about screen."
     },
     "aboutReleaseNotes": "קראו את הערות של הגרסא האחרונה:",
     "@aboutReleaseNotes": {
         "description": "Link to the release notes, shown in the about screen."
     },
-    "aboutTranslations": "עזרו לתרגם את Finamp לשפה שלכם:",
+    "aboutTranslations": "עזרו לתרגם את Jellyamp לשפה שלכם:",
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
@@ -37,7 +37,7 @@
         "placeholders": {
             "styledName": {
                 "type": "String",
-                "example": "Finamp"
+                "example": "Jellyamp"
             }
         }
     },
@@ -216,7 +216,7 @@
     "dark": "כהה",
     "useMonochromeIcon": "השתמש בלוגו שחור לבן",
     "@useMonochromeIcon": {
-        "description": "Toggles the Finamp icon between classic and it being monochromic. This does not change the outside-app-icon"
+        "description": "Toggles the Jellyamp icon between classic and it being monochromic. This does not change the outside-app-icon"
     },
     "defaultWord": "ברירת מחדל",
     "save": "שמירה",
@@ -391,29 +391,29 @@
     "@preferAddingToFavoritesOverPlaylistsTitle": {
         "description": "Title for the setting that swaps the default behavior of short- vs. long-press on the heart/favorite icon"
     },
-    "discordRPCIconWhiteTransparent": "Finamp לבן - שקוף",
+    "discordRPCIconWhiteTransparent": "Jellyamp לבן - שקוף",
     "@discordRPCIconWhiteTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Jellyamp logo with a Transparent Background"
     },
-    "discordRPCIconTransparent": "Finamp - שקוף",
+    "discordRPCIconTransparent": "Jellyamp - שקוף",
     "@discordRPCIconTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyamp logo with a Transparent Background"
     },
     "discordRPCIconJFTransparent": "Jellyfin - שקוף",
     "@discordRPCIconJFTransparent": {
         "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyfin logo with a Transparent Background"
     },
-    "discordRPCIconLight": "Finamp - לבן",
+    "discordRPCIconLight": "Jellyamp - לבן",
     "@discordRPCIconLight": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a White Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyamp logo with a White Background"
     },
-    "discordRPCIconBlack": "Finamp - שחור",
+    "discordRPCIconBlack": "Jellyamp - שחור",
     "@discordRPCIconBlack": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Black Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyamp logo with a Black Background"
     },
-    "discordRPCIconDark": "Finamp - כהה",
+    "discordRPCIconDark": "Jellyamp - כהה",
     "@discordRPCIconDark": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with the Dark-Theme Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyamp logo with the Dark-Theme Background"
     },
     "startupErrorWorkaround": "כפתרון זמני לתקלה אפשר לנקות את נתוני האפליקציה כדי לאפס את האפליקציה. חשוב לדעת שבמקרה הזה כל ההגדרות וההורדות שלך יימחקו.",
     "@startupErrorWorkaround": {
@@ -531,7 +531,7 @@
     "@libraryDownloads": {
         "description": "Title for the library downloads section on the downloads screen."
     },
-    "noMusicLibrariesBody": "Finamp לא הצליח למצוא ספריות מוזיקה. בבקשה תוודאו שהשרת Jellyfin שלכם כולל לפחות ספרייה אחת עם סוג התוכן מוגדר ל\"מוסיקה\".",
+    "noMusicLibrariesBody": "Jellyamp לא הצליח למצוא ספריות מוזיקה. בבקשה תוודאו שהשרת Jellyfin שלכם כולל לפחות ספרייה אחת עם סוג התוכן מוגדר ל\"מוסיקה\".",
     "downloadLibraryPrompt": "האם להוריד את כל התוכן של הספרייה \"{libraryName}\"?",
     "@downloadLibraryPrompt": {
         "description": "Confirmation prompt before downloading entire library, which may be large.",
@@ -660,7 +660,7 @@
     },
     "useMonochromeIconSubtitle": "זה רק משפיע על הסמל בתוך האפליקציה, לא על סמל המשגר.",
     "@useMonochromeIconSubtitle": {
-        "description": "Subtitle for the toggle that switches the Finamp icon between classic and it being monochromic."
+        "description": "Subtitle for the toggle that switches the Jellyamp icon between classic and it being monochromic."
     },
     "useDefaultButton": "איפוס לצבע הדגשה ברירת מחדל",
     "colorCode": "קוד צבע (Hex)",
@@ -866,7 +866,7 @@
     "@reportQueueToServer": {
         "description": "Label for the setting that toggles reporting of the current queue to the Jellyfin server"
     },
-    "reportQueueToServerSubtitle": "כאשר מופעל, Finamp יישלח את התור הנוכחי לשרת. זה יכול לשפר שליטה מרחוק ומאפשר שחזור של התור מצד השרת. תמיד מופעל אם האפשרות 'נגן על' מופעלת.",
+    "reportQueueToServerSubtitle": "כאשר מופעל, Jellyamp יישלח את התור הנוכחי לשרת. זה יכול לשפר שליטה מרחוק ומאפשר שחזור של התור מצד השרת. תמיד מופעל אם האפשרות 'נגן על' מופעלת.",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -2327,7 +2327,7 @@
     "@autoReloadQueueTitle": {
         "description": "Title for the setting that controls if the queue is automatically reloaded when the source changes"
     },
-    "autoReloadQueueSubtitle": "טוען מחדש את התור אוטומטים כשהמקור משתנה (למשל בהפעלת מצב לא מקוון או בשינוי כתובת שרת). אם מבוטל, Finamp יודיע על כך במקום.",
+    "autoReloadQueueSubtitle": "טוען מחדש את התור אוטומטים כשהמקור משתנה (למשל בהפעלת מצב לא מקוון או בשינוי כתובת שרת). אם מבוטל, Jellyamp יודיע על כך במקום.",
     "@autoReloadQueueSubtitle": {
         "description": "Subtitle for the setting that controls if the queue is automatically reloaded when the source changes"
     },
@@ -2866,7 +2866,7 @@
     "@androidGainDisabled": {
         "description": "Message presented when the android gain effect fallback is enabled after an error occurs."
     },
-    "serverSharingMenuDetails": "זה עובד על ידי הקשבה לבקשות גילוי השרת על ידי תוכנות לקוח אחרות על הרשת המקומית, ומשיב לבקשות אלו עם הכתובת המוגדרת של השרת Jellyfin.\nאם הגדרתם גם כתובת מקומית וגם כתובת ציבורית, Finamp יספק את שניהם לתוכנת לקוח המבקשת.",
+    "serverSharingMenuDetails": "זה עובד על ידי הקשבה לבקשות גילוי השרת על ידי תוכנות לקוח אחרות על הרשת המקומית, ומשיב לבקשות אלו עם הכתובת המוגדרת של השרת Jellyfin.\nאם הגדרתם גם כתובת מקומית וגם כתובת ציבורית, Jellyamp יספק את שניהם לתוכנת לקוח המבקשת.",
     "@serverSharingMenuDetails": {
         "description": "Description text shown in the server sharing menu, below the description"
     },
@@ -3035,7 +3035,7 @@
     "@lookingForSomethingElse": {
         "description": "Header for home screen customization button"
     },
-    "builtWithByTheFinampContributors": "נבנה עם ♥ על ידי התורמים של Finamp.",
+    "builtWithByTheFinampContributors": "נבנה עם ♥ על ידי התורמים של Jellyamp.",
     "@builtWithByTheFinampContributors": {
         "description": "Message in home screen footer"
     },
@@ -3410,13 +3410,13 @@
     },
     "libraryQualifierActive": "פעיל",
     "@libraryQualifierActive": {
-        "description": "Label shown next to the currently selected library in the Finamp menu/drawer"
+        "description": "Label shown next to the currently selected library in the Jellyamp menu/drawer"
     },
     "voiceSearch": "חיפוש קולי",
     "@voiceSearch": {
         "description": "Heading for the page that prompts the user to perform a voice search."
     },
-    "carPlayLoginPrompt": "יש לפתוח את אפליקציית Finamp בטלפון שלך כדי להתחבר לשרת Jellyfin שלך.",
+    "carPlayLoginPrompt": "יש לפתוח את אפליקציית Jellyamp בטלפון שלך כדי להתחבר לשרת Jellyfin שלך.",
     "@carPlayLoginPrompt": {
         "description": "Label shown when the user is trying to use CarPlay without being logged in."
     },

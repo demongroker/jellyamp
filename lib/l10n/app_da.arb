@@ -232,7 +232,7 @@
     "@startupErrorWorkaround": {
         "description": "The subtitle for how to manually recover from a startup error"
     },
-    "about": "Omkring Finamp",
+    "about": "Omkring Jellyamp",
     "@about": {
         "description": "Label for the about/info button on the settings screen"
     },
@@ -240,9 +240,9 @@
     "@aboutContributionPrompt": {
         "description": "Text shown in the about screen, explaining that the app is made by volunteers and that the user could be one of them."
     },
-    "aboutContributionLink": "Bidrag til Finamp på Github:",
+    "aboutContributionLink": "Bidrag til Jellyamp på Github:",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the Jellyamp GitHub repository, shown in the about screen."
     },
     "aboutReleaseNotes": "Læs de nyeste udgivelsesnoter:",
     "@aboutReleaseNotes": {
@@ -252,7 +252,7 @@
     "@aboutTranslations": {
         "description": "Link to the translation project, shown in the about screen."
     },
-    "aboutThanks": "Tak for at bruge Finamp!",
+    "aboutThanks": "Tak for at bruge Jellyamp!",
     "@aboutThanks": {
         "description": "Thank you message shown in the about screen."
     },
@@ -262,7 +262,7 @@
         "placeholders": {
             "styledName": {
                 "type": "String",
-                "example": "Finamp"
+                "example": "Jellyamp"
             }
         }
     },
@@ -566,11 +566,11 @@
     },
     "useMonochromeIcon": "Brug Monokrom Logo",
     "@useMonochromeIcon": {
-        "description": "Toggles the Finamp icon between classic and it being monochromic. This does not change the outside-app-icon"
+        "description": "Toggles the Jellyamp icon between classic and it being monochromic. This does not change the outside-app-icon"
     },
     "useMonochromeIconSubtitle": "Dette påvirker kun ikonet inde i appen, ikke launcher ikonet.",
     "@useMonochromeIconSubtitle": {
-        "description": "Subtitle for the toggle that switches the Finamp icon between classic and it being monochromic."
+        "description": "Subtitle for the toggle that switches the Jellyamp icon between classic and it being monochromic."
     },
     "defaultWord": "Standard",
     "useDefaultButton": "Nulstil til Standard Accent Farve",
@@ -794,7 +794,7 @@
     "@reportQueueToServer": {
         "description": "Label for the setting that toggles reporting of the current queue to the Jellyfin server"
     },
-    "reportQueueToServerSubtitle": "Når slået til, vil Finamp sende nuværende kø til server. Dette kan forbedre fjernstyring og tillade serveren at gendanne kø. Altid til hvis 'Play On' funktionen er aktiveret.",
+    "reportQueueToServerSubtitle": "Når slået til, vil Jellyamp sende nuværende kø til server. Dette kan forbedre fjernstyring og tillade serveren at gendanne kø. Altid til hvis 'Play On' funktionen er aktiveret.",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -1093,7 +1093,7 @@
     "@genreFilterPlaylistScreens": {
         "description": "Label for the setting that controls if a genreFilter should get applied to PlaylistScreens when accessing the PlaylistScreens through a Genre."
     },
-    "noMusicLibrariesBody": "Finamp kunne ikke finde flere musik biblioteker. Du bedes sikre dig at din Jellyfin server indeholder mindst et bibliotek med indholds typen sat til \"Music\".",
+    "noMusicLibrariesBody": "Jellyamp kunne ikke finde flere musik biblioteker. Du bedes sikre dig at din Jellyfin server indeholder mindst et bibliotek med indholds typen sat til \"Music\".",
     "volumeNormalizationSettingsTitle": "Lyd Normalisering",
     "@volumeNormalizationSettingsTitle": {
         "description": "Title for the replay gain settings screen"
@@ -1222,7 +1222,7 @@
     "@serverSharingMenuButtonTitle": {
         "description": "Title for the button in the drawer that opens the server sharing menu"
     },
-    "serverSharingMenuConfirmationDialogText": "Er du sikker på at du vil aktivere server deling selvom du er i offline tilstand? Dette vil få Finamp til at sende data over det lokale netværk.",
+    "serverSharingMenuConfirmationDialogText": "Er du sikker på at du vil aktivere server deling selvom du er i offline tilstand? Dette vil få Jellyamp til at sende data over det lokale netværk.",
     "@serverSharingMenuConfirmationDialogText": {
         "description": "Dialog text shown when enabling server sharing while offline mode is enabled"
     },
@@ -1230,21 +1230,21 @@
     "@previousTracksPersistenceModeExpanded": {
         "description": "Overrides saved value to expand previous tracks header on queue list open"
     },
-    "discordRPCIconLight": "Finamp - Hvid",
+    "discordRPCIconLight": "Jellyamp - Hvid",
     "@discordRPCIconLight": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a White Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyamp logo with a White Background"
     },
     "discordRPCIconJFTransparent": "Jellyfin - Gennemsigtig",
     "@discordRPCIconJFTransparent": {
         "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyfin logo with a Transparent Background"
     },
-    "discordRPCIconTransparent": "Finamp - Gennemsigtig",
+    "discordRPCIconTransparent": "Jellyamp - Gennemsigtig",
     "@discordRPCIconTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyamp logo with a Transparent Background"
     },
-    "discordRPCIconWhiteTransparent": "Hvid Finamp - Gennemsigtig",
+    "discordRPCIconWhiteTransparent": "Hvid Jellyamp - Gennemsigtig",
     "@discordRPCIconWhiteTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Jellyamp logo with a Transparent Background"
     },
     "preferAddingToFavoritesOverPlaylistsTitle": "Tijføj til Favoritter når du klikker på hjerte ikonet",
     "@preferAddingToFavoritesOverPlaylistsTitle": {

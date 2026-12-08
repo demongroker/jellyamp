@@ -225,7 +225,7 @@
     },
     "aboutContributionLink": "Panusta Finampi arendusse GitHubis:",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the Jellyamp GitHub repository, shown in the about screen."
     },
     "aboutReleaseNotes": "Loe viimaseid versioonimärkmeid:",
     "@aboutReleaseNotes": {
@@ -624,7 +624,7 @@
         "placeholders": {
             "styledName": {
                 "type": "String",
-                "example": "Finamp"
+                "example": "Jellyamp"
             }
         }
     },
@@ -767,11 +767,11 @@
     },
     "useMonochromeIcon": "Kasuta mustvalget logo",
     "@useMonochromeIcon": {
-        "description": "Toggles the Finamp icon between classic and it being monochromic. This does not change the outside-app-icon"
+        "description": "Toggles the Jellyamp icon between classic and it being monochromic. This does not change the outside-app-icon"
     },
     "useMonochromeIconSubtitle": "See muudab ainult rakendusesisest ikooni, mitte rakenduse käivitusikooni.",
     "@useMonochromeIconSubtitle": {
-        "description": "Subtitle for the toggle that switches the Finamp icon between classic and it being monochromic."
+        "description": "Subtitle for the toggle that switches the Jellyamp icon between classic and it being monochromic."
     },
     "defaultWord": "Vaikimisi",
     "useDefaultButton": "Lähtesta vaikimisi rõhuvärvile",
@@ -1016,7 +1016,7 @@
     "@reportQueueToServer": {
         "description": "Label for the setting that toggles reporting of the current queue to the Jellyfin server"
     },
-    "reportQueueToServerSubtitle": "Kui lubatud, saadab Finamp praeguse järjekorra serverisse. See võib parandada kaugjuhtimist ja võimaldada järjekorra taastamist serveri poolelt. Alati lubatud, kui funktsioon 'Eelista seadmes' on lubatud.",
+    "reportQueueToServerSubtitle": "Kui lubatud, saadab Jellyamp praeguse järjekorra serverisse. See võib parandada kaugjuhtimist ja võimaldada järjekorra taastamist serveri poolelt. Alati lubatud, kui funktsioon 'Eelista seadmes' on lubatud.",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -1230,7 +1230,7 @@
     "@noMusicLibrariesTitle": {
         "description": "Title for message that shows on the views screen when no music libraries could be found."
     },
-    "noMusicLibrariesBody": "Finamp ei leidnud ühtegi muusikakogu. Veendu, et sinu Jellyfini serveris on vähemalt üks kogu, mille sisu tüübiks on määratud „Muusika”.",
+    "noMusicLibrariesBody": "Jellyamp ei leidnud ühtegi muusikakogu. Veendu, et sinu Jellyfini serveris on vähemalt üks kogu, mille sisu tüübiks on määratud „Muusika”.",
     "refresh": "Värskenda",
     "moreInfo": "Lisateave",
     "volumeNormalizationSettingsTitle": "Helitugevuse normaliseerimine",
@@ -2287,7 +2287,7 @@
     "@autoReloadQueueTitle": {
         "description": "Title for the setting that controls if the queue is automatically reloaded when the source changes"
     },
-    "autoReloadQueueSubtitle": "Värskenda järjekorda automaatselt, kui allikas muutub (nt võrguühenduseta režiim või serveri aadressi vahetus). Kui see on väljas, küsib Finamp kinnitust.",
+    "autoReloadQueueSubtitle": "Värskenda järjekorda automaatselt, kui allikas muutub (nt võrguühenduseta režiim või serveri aadressi vahetus). Kui see on väljas, küsib Jellyamp kinnitust.",
     "@autoReloadQueueSubtitle": {
         "description": "Subtitle for the setting that controls if the queue is automatically reloaded when the source changes"
     },
@@ -2521,7 +2521,7 @@
     "@serverSharingMenuButtonTitle": {
         "description": "Title for the button in the drawer that opens the server sharing menu"
     },
-    "serverSharingMenuConfirmationDialogText": "Kas oled kindel, et soovid lubada serveri jagamise ka võrguühenduseta režiimis? See tähendab, et Finamp saadab andmeid läbi kohaliku võrgu.",
+    "serverSharingMenuConfirmationDialogText": "Kas oled kindel, et soovid lubada serveri jagamise ka võrguühenduseta režiimis? See tähendab, et Jellyamp saadab andmeid läbi kohaliku võrgu.",
     "@serverSharingMenuConfirmationDialogText": {
         "description": "Dialog text shown when enabling server sharing while offline mode is enabled"
     },
@@ -2549,7 +2549,7 @@
     "@serverSharingMenuDescription": {
         "description": "Description text shown in the server sharing menu, right below the controls"
     },
-    "serverSharingMenuDetails": "See toimib, kuulates teiste seadmete päringuid kohalikus võrgus ning vastates neile sinu Jellyfini serveri aadressiga.\nKui sul on seadistatud nii kohalik kui ka avalik aadress, edastab Finamp mõlemad.",
+    "serverSharingMenuDetails": "See toimib, kuulates teiste seadmete päringuid kohalikus võrgus ning vastates neile sinu Jellyfini serveri aadressiga.\nKui sul on seadistatud nii kohalik kui ka avalik aadress, edastab Jellyamp mõlemad.",
     "@serverSharingMenuDetails": {
         "description": "Description text shown in the server sharing menu, below the description"
     },
@@ -2629,29 +2629,29 @@
     "@discordRPCIconSettingDescription": {
         "description": "Description for the setting that controls which Icon the discord RPC displays as a Fallback in case no public address is detected (it doenst matter what connection is active)."
     },
-    "discordRPCIconDark": "Finamp – tume",
+    "discordRPCIconDark": "Jellyamp – tume",
     "@discordRPCIconDark": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with the Dark-Theme Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyamp logo with the Dark-Theme Background"
     },
-    "discordRPCIconBlack": "Finamp - must",
+    "discordRPCIconBlack": "Jellyamp - must",
     "@discordRPCIconBlack": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Black Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyamp logo with a Black Background"
     },
-    "discordRPCIconLight": "Finamp - valge",
+    "discordRPCIconLight": "Jellyamp - valge",
     "@discordRPCIconLight": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a White Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyamp logo with a White Background"
     },
     "discordRPCIconJFTransparent": "Jellyfin - läbipaistev",
     "@discordRPCIconJFTransparent": {
         "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyfin logo with a Transparent Background"
     },
-    "discordRPCIconTransparent": "Finamp - läbipaistev",
+    "discordRPCIconTransparent": "Jellyamp - läbipaistev",
     "@discordRPCIconTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyamp logo with a Transparent Background"
     },
-    "discordRPCIconWhiteTransparent": "Valge Finamp - läbipaistev",
+    "discordRPCIconWhiteTransparent": "Valge Jellyamp - läbipaistev",
     "@discordRPCIconWhiteTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Jellyamp logo with a Transparent Background"
     },
     "preferAddingToFavoritesOverPlaylistsTitle": "Lisa lemmikutesse, puudutades südameikooni",
     "@preferAddingToFavoritesOverPlaylistsTitle": {

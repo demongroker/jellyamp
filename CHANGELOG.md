@@ -6,6 +6,16 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.21] - 2026-12-08
+
+### Changed
+- **New launcher icon.** The app now wears its own mark — the teal-to-green Jellyamp bars —
+  instead of the old Finamp artwork, with a matching adaptive icon (gradient background,
+  bar foreground, monochrome layer for themed icons) and a matching splash screen.
+- **The app names itself Jellyamp everywhere.** Every translated string, tagline and
+  description that still said "Finamp" now says "Jellyamp". Upstream credit stays in the
+  README and licence, where it belongs.
+
 ## [1.2.20] - 2026-12-08
 
 ### Fixed

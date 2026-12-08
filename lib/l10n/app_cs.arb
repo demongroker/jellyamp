@@ -227,12 +227,12 @@
         "description": "Popup menu item title for inserting an item into the play queue after the currently-playing item."
     },
     "confirm": "Potvrdit",
-    "noMusicLibrariesBody": "Finamp nenalezl žádné hudební knihovny. Ujistěte se prosím, že váš server Jellyfin obsahuje alespoň jednu knihovnu s typem obsahu nastaveným na „Hudba“.",
+    "noMusicLibrariesBody": "Jellyamp nenalezl žádné hudební knihovny. Ujistěte se prosím, že váš server Jellyfin obsahuje alespoň jednu knihovnu s typem obsahu nastaveným na „Hudba“.",
     "interactions": "Interakce",
-    "about": "O aplikaci Finamp",
+    "about": "O aplikaci Jellyamp",
     "aboutContributionLink": "Přispějte do Finampu na GitHubu:",
     "@aboutContributionLink": {
-        "description": "Link to the Finamp GitHub repository, shown in the about screen."
+        "description": "Link to the Jellyamp GitHub repository, shown in the about screen."
     },
     "aboutReleaseNotes": "Přečtěte si informace o posledním vydání:",
     "@aboutReleaseNotes": {
@@ -314,7 +314,7 @@
     },
     "loginFlowWelcomeHeading": "Vítejte v aplikaci {styledName}",
     "@loginFlowWelcomeHeading": {
-        "description": "Greeting shown on the login screen. The full message will be 'Welcome to Finamp'."
+        "description": "Greeting shown on the login screen. The full message will be 'Welcome to Jellyamp'."
     },
     "connectingToServer": "Připojování k serveru…",
     "@connectingToServer": {
@@ -454,7 +454,7 @@
     "@queueRestoreButtonLabel": {
         "description": "Button to restore archived now playing queue, overwriting current queue"
     },
-    "reportQueueToServerSubtitle": "Pokud je tato možnost povolena, odešle Finamp aktuální frontu na server. Tato funkce může zlepšit vzdálené ovládání a umožnit serverové obnovení fronty. Povoleno vždy, pokud je povolena možnost „Přehrát na“.",
+    "reportQueueToServerSubtitle": "Pokud je tato možnost povolena, odešle Jellyamp aktuální frontu na server. Tato funkce může zlepšit vzdálené ovládání a umožnit serverové obnovení fronty. Povoleno vždy, pokud je povolena možnost „Přehrát na“.",
     "@reportQueueToServerSubtitle": {
         "description": "Description of the setting that toggles reporting of the current queue to the Jellyfin server"
     },
@@ -1662,7 +1662,7 @@
     "@enablePlayonTitle": {
         "description": "Label for the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
-    "enablePlayonSubtitle": "Povolí funkci „Přehrát na“ služby Jellyfin (vzdálené ovládání aplikace Finamp z jiného klienta). Zakažte, pokud vaše reverzní proxy nebo server nepodporuje websockety.",
+    "enablePlayonSubtitle": "Povolí funkci „Přehrát na“ služby Jellyfin (vzdálené ovládání aplikace Jellyamp z jiného klienta). Zakažte, pokud vaše reverzní proxy nebo server nepodporuje websockety.",
     "@enablePlayonSubtitle": {
         "description": "Description of the setting to enable Jellyfin's 'Play On' feature (remote control)"
     },
@@ -1764,7 +1764,7 @@
     "@autoReloadQueueTitle": {
         "description": "Title for the setting that controls if the queue is automatically reloaded when the source changes"
     },
-    "autoReloadQueueSubtitle": "Automaticky znovu načíst frontu při změně zdroje (např. povolený offline režim nebo přepnutí adresy serveru). Pokud je zakázáno, Finamp se vás nejprve zeptá.",
+    "autoReloadQueueSubtitle": "Automaticky znovu načíst frontu při změně zdroje (např. povolený offline režim nebo přepnutí adresy serveru). Pokud je zakázáno, Jellyamp se vás nejprve zeptá.",
     "@autoReloadQueueSubtitle": {
         "description": "Subtitle for the setting that controls if the queue is automatically reloaded when the source changes"
     },
@@ -2122,7 +2122,7 @@
     "@serverSharingMenuButtonTitle": {
         "description": "Title for the button in the drawer that opens the server sharing menu"
     },
-    "serverSharingMenuConfirmationDialogText": "Opravdu chcete povolit sdílení serveru, i když se nacházíte v režimu offline? Tato možnost způsobí, že bude Finamp odesílat data přes místní síť.",
+    "serverSharingMenuConfirmationDialogText": "Opravdu chcete povolit sdílení serveru, i když se nacházíte v režimu offline? Tato možnost způsobí, že bude Jellyamp odesílat data přes místní síť.",
     "@serverSharingMenuConfirmationDialogText": {
         "description": "Dialog text shown when enabling server sharing while offline mode is enabled"
     },
@@ -2150,7 +2150,7 @@
     "@serverSharingMenuDescription": {
         "description": "Description text shown in the server sharing menu, right below the controls"
     },
-    "serverSharingMenuDetails": "Funguje to tak, že aplikace naslouchá požadavkům na vyhledání serveru od ostatních klientů v místní síti a poté na tyto požadavky odpovídá nakonfigurovanou adresou vašeho serveru Jellyfin.\nPokud máte nastavenou jak místní, tak veřejnou adresu, Finamp poskytne klientovi, který o ně požádal, obě adresy.",
+    "serverSharingMenuDetails": "Funguje to tak, že aplikace naslouchá požadavkům na vyhledání serveru od ostatních klientů v místní síti a poté na tyto požadavky odpovídá nakonfigurovanou adresou vašeho serveru Jellyfin.\nPokud máte nastavenou jak místní, tak veřejnou adresu, Jellyamp poskytne klientovi, který o ně požádal, obě adresy.",
     "@serverSharingMenuDetails": {
         "description": "Description text shown in the server sharing menu, below the description"
     },
@@ -2190,7 +2190,7 @@
     "@quickConnectAuthorizationMenuStateSubtitleFailed": {
         "description": "Subtitle for the quick connect authorization menu state info (above the input field) when the authorization was unsuccessful"
     },
-    "quickConnectAuthorizationMenuDescription": "Pokud se pokoušíte přihlásit do jiného klienta Jellyfin pomocí Rychlého připojení, můžete zadat nebo vložit 6ciferný kód do pole výše. Tím autorizujete žádost druhého klienta a přihlásíte se do stejného účtu, který používáte v aplikaci Finamp.",
+    "quickConnectAuthorizationMenuDescription": "Pokud se pokoušíte přihlásit do jiného klienta Jellyfin pomocí Rychlého připojení, můžete zadat nebo vložit 6ciferný kód do pole výše. Tím autorizujete žádost druhého klienta a přihlásíte se do stejného účtu, který používáte v aplikaci Jellyamp.",
     "@quickConnectAuthorizationMenuDescription": {
         "description": "Description for the quick connect authorization menu, shown at the bottom"
     },
@@ -2237,29 +2237,29 @@
     "@discordRPCIconSettingDescription": {
         "description": "Description for the setting that controls which Icon the discord RPC displays as a Fallback in case no public address is detected (it doenst matter what connection is active)."
     },
-    "discordRPCIconDark": "Finamp - Tmavá",
+    "discordRPCIconDark": "Jellyamp - Tmavá",
     "@discordRPCIconDark": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with the Dark-Theme Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyamp logo with the Dark-Theme Background"
     },
-    "discordRPCIconBlack": "Finamp - Černá",
+    "discordRPCIconBlack": "Jellyamp - Černá",
     "@discordRPCIconBlack": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Black Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyamp logo with a Black Background"
     },
-    "discordRPCIconLight": "Finamp - Bílá",
+    "discordRPCIconLight": "Jellyamp - Bílá",
     "@discordRPCIconLight": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a White Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyamp logo with a White Background"
     },
     "discordRPCIconJFTransparent": "Jellyfin - Průhledná",
     "@discordRPCIconJFTransparent": {
         "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyfin logo with a Transparent Background"
     },
-    "discordRPCIconTransparent": "Finamp - Průhledná",
+    "discordRPCIconTransparent": "Jellyamp - Průhledná",
     "@discordRPCIconTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the Jellyamp logo with a Transparent Background"
     },
-    "discordRPCIconWhiteTransparent": "Bílý Finamp - Průhledná",
+    "discordRPCIconWhiteTransparent": "Bílý Jellyamp - Průhledná",
     "@discordRPCIconWhiteTransparent": {
-        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Finamp logo with a Transparent Background"
+        "description": "A REALLY short description of the icon in use. Its format is 'ICON, BACKGROUND'. This one is the full white Jellyamp logo with a Transparent Background"
     },
     "autoExpandPlayerScreenTitle": "Otevřít obrazovku přehrávače při spuštění přehrávání",
     "@autoExpandPlayerScreenTitle": {
@@ -2356,7 +2356,7 @@
     "@autoplayRestoredQueueSubtitle": {
         "description": "Subtitle for the setting that controls if restored queues automatically play."
     },
-    "missingBlurhashWarning": "Varování: Server Jellyfin je nejspíše nesprávně nastaven a nevypočívává hashe rozmazání.  To zabraňuje aplikaci Finamp v deduplikaci stahování obrázků.  Opravte prosím server a spusťte opravu stahování.",
+    "missingBlurhashWarning": "Varování: Server Jellyfin je nejspíše nesprávně nastaven a nevypočívává hashe rozmazání.  To zabraňuje aplikaci Jellyamp v deduplikaci stahování obrázků.  Opravte prosím server a spusťte opravu stahování.",
     "@missingBlurhashWarning": {
         "description": "A warning message displayed on the downloads screen if the jellyfin server is missing blurhashes."
     },
@@ -2499,11 +2499,11 @@
     },
     "useMonochromeIcon": "Použít monochromatické logo",
     "@useMonochromeIcon": {
-        "description": "Toggles the Finamp icon between classic and it being monochromic. This does not change the outside-app-icon"
+        "description": "Toggles the Jellyamp icon between classic and it being monochromic. This does not change the outside-app-icon"
     },
     "useMonochromeIconSubtitle": "Toto ovlivní pouze ikonu v aplikaci, ne ikonu na domovské obrazovce.",
     "@useMonochromeIconSubtitle": {
-        "description": "Subtitle for the toggle that switches the Finamp icon between classic and it being monochromic."
+        "description": "Subtitle for the toggle that switches the Jellyamp icon between classic and it being monochromic."
     },
     "playbackActionPageMoveWithinQueue": "Přesunout uvnitř fronty",
     "@playbackActionPageMoveWithinQueue": {
@@ -2845,11 +2845,11 @@
     "@voiceSearch": {
         "description": "Heading for the page that prompts the user to perform a voice search."
     },
-    "carPlaySiriHint": "Řekněte „Hej Siri, přehraj [skladbu/umělce/album] v aplikaci Finamp]“",
+    "carPlaySiriHint": "Řekněte „Hej Siri, přehraj [skladbu/umělce/album] v aplikaci Jellyamp]“",
     "@carPlaySiriHint": {
         "description": "Hint text for how to use Siri to search in CarPlay."
     },
-    "carPlayLoginPrompt": "Otevřete aplikaci Finamp na vašem telefonu a přihlaste se do vašeho serveru Jellyfin.",
+    "carPlayLoginPrompt": "Otevřete aplikaci Jellyamp na vašem telefonu a přihlaste se do vašeho serveru Jellyfin.",
     "@carPlayLoginPrompt": {
         "description": "Label shown when the user is trying to use CarPlay without being logged in."
     },
@@ -3056,7 +3056,7 @@
     "@lookingForSomethingElse": {
         "description": "Header for home screen customization button"
     },
-    "builtWithByTheFinampContributors": "Vytvořeno s ♥ přispěvateli Finamp.",
+    "builtWithByTheFinampContributors": "Vytvořeno s ♥ přispěvateli Jellyamp.",
     "@builtWithByTheFinampContributors": {
         "description": "Message in home screen footer"
     },
@@ -3415,7 +3415,7 @@
     },
     "libraryQualifierActive": "Aktivní",
     "@libraryQualifierActive": {
-        "description": "Label shown next to the currently selected library in the Finamp menu/drawer"
+        "description": "Label shown next to the currently selected library in the Jellyamp menu/drawer"
     },
     "offlineSortFallback": "Řazení dle {onlineSort} je k dispozici pouze online.  V současné době se používá výchozí pořadí",
     "@offlineSortFallback": {

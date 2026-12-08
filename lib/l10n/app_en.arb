@@ -3,7 +3,7 @@
     "@finamp": {
         "description": "App name, possibly translated"
     },
-    "finampTagline": "Jellyfin music player — demongroker fork of Finamp",
+    "finampTagline": "Jellyfin music player",
     "@finampTagline": {
         "description": "Tagline / short description for the app"
     },
@@ -3046,7 +3046,7 @@
     "@lookingForSomethingElse": {
         "description": "Header for home screen customization button"
     },
-    "builtWithByTheFinampContributors": "Built with ♥ by demongroker, based on Finamp.",
+    "builtWithByTheFinampContributors": "Built with ♥ by demongroker",
     "@builtWithByTheFinampContributors": {
         "description": "Message in home screen footer"
     },
