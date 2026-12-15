@@ -93,4 +93,45 @@ void main() {
       expect(SearchQuery.parse('codec:flac').matchesAllTracks(const []), isFalse);
     });
   });
+
+  group('searchLocalItems (offline search)', () {
+    final library = [
+      audioItem('t1', 'Master of Puppets', productionYear: 1986, genres: ['thrash'], codec: 'flac', bitDepth: 24),
+      audioItem('t2', 'One', productionYear: 1988, genres: ['thrash'], codec: 'mp3', bitDepth: null),
+      albumItem('a1', 'Master of Puppets', productionYear: 1986, genres: ['thrash']),
+      albumItem('a2', 'Ride the Lightning', productionYear: 1984, genres: ['thrash']),
+    ];
+    final tracks = library.where((item) => item.type == 'Audio').toList();
+
+    test('matches the free-text term case-insensitively and respects limit', () {
+      expect(searchLocalItems(library, SearchQuery.parse('MASTER')).map((e) => e.id.raw), ['t1', 'a1']);
+      expect(searchLocalItems(library, SearchQuery.parse('master'), limit: 1).length, 1);
+    });
+
+    test('keeps year and genre filters working offline', () {
+      expect(
+        searchLocalItems(library, SearchQuery.parse('year:1984-1986')).map((e) => e.id.raw),
+        ['t1', 'a1', 'a2'],
+      );
+      expect(
+        searchLocalItems(library, SearchQuery.parse('genre:thrash')).map((e) => e.id.raw),
+        ['t1', 't2', 'a1', 'a2'],
+      );
+    });
+
+    test('keeps codec and bit-depth filters working on tracks offline', () {
+      expect(searchLocalItems(tracks, SearchQuery.parse('codec:flac')).map((e) => e.id.raw), ['t1']);
+      expect(searchLocalItems(tracks, SearchQuery.parse('bit:24')).map((e) => e.id.raw), ['t1']);
+      expect(searchLocalItems(tracks, SearchQuery.parse('codec:mp3 bit:24')), isEmpty);
+    });
+
+    test('downloaded:false matches nothing offline because every local item is downloaded', () {
+      expect(searchLocalItems(library, SearchQuery.parse('master downloaded:false')), isEmpty);
+      expect(searchLocalItems(library, SearchQuery.parse('master downloaded:true')).length, 2);
+    });
+
+    test('empty term with only filters still returns matches', () {
+      expect(searchLocalItems(library, SearchQuery.parse('year:1986')).map((e) => e.id.raw), ['t1', 'a1']);
+    });
+  });
 }

@@ -15,6 +15,7 @@ import '../models/music_slices.dart';
 import '../models/search_models.dart';
 import 'album_screen_provider.dart';
 import 'artist_content_provider.dart';
+import 'connectivity_state.dart';
 import 'downloads_service.dart';
 import 'finamp_settings_helper.dart';
 import 'finamp_user_helper.dart';
@@ -78,6 +79,15 @@ final groupedSearchProvider = FutureProvider.autoDispose.family<SearchResults, S
   final query = SearchQuery.parse(rawQuery);
   if (query.searchTerm.isEmpty && !query.hasFilters) {
     return const SearchResults();
+  }
+
+  // Offline-first: when Offline Mode is on or the server is unreachable, search
+  // the downloaded library instead of surfacing a network error.
+  final offline =
+      ref.watch(finampSettingsProvider.isOffline) ||
+      ref.watch(connectivityStateProvider) == ConnectivityState.offline;
+  if (offline) {
+    return _offlineSearch(query);
   }
 
   final jellyfinApiHelper = GetIt.instance<JellyfinApiHelper>();
@@ -170,6 +180,47 @@ final groupedSearchProvider = FutureProvider.autoDispose.family<SearchResults, S
     genres: apply(results[4]),
   );
 });
+
+const int _offlineSearchLimit = 30;
+
+/// Searches only the downloaded library (Isar) for [query]. Used when the
+/// server is unreachable or Offline Mode is enabled, so search keeps working
+/// with no network. Genres are omitted: genre rows open server-backed genre
+/// screens that cannot load offline.
+Future<SearchResults> _offlineSearch(SearchQuery query) async {
+  if (query.downloadedFilter == false) return const SearchResults();
+  final downloads = GetIt.instance<DownloadsService>();
+  final term = query.searchTerm.isEmpty ? null : query.searchTerm;
+
+  Future<List<BaseItemDto>> collections(List<BaseItemDtoType> types) async {
+    if (types.isEmpty) return const [];
+    final stubs = await downloads.getAllCollections(nameFilter: term, includeItemTypes: types);
+    final downloaded = stubs
+        .where((stub) => stub.baseItem != null && downloads.getStatus(stub, null).isDownloaded)
+        .map((stub) => stub.baseItem!)
+        .toList();
+    return searchLocalItems(downloaded, query, limit: _offlineSearchLimit);
+  }
+
+  final wantTracks = !query.hasTypeScope || query.onlyShowTracks;
+  final trackStubs = wantTracks
+      ? await downloads.getAllTracks(nameFilter: term)
+      : const <DownloadStub>[];
+  final tracks = searchLocalItems(
+    trackStubs.map((stub) => stub.baseItem).nonNulls,
+    query,
+    limit: _offlineSearchLimit,
+  );
+
+  return SearchResults(
+    artists: await collections(!query.hasTypeScope || query.onlyShowArtists ? [BaseItemDtoType.artist] : const []),
+    albums: await collections(!query.hasTypeScope || query.onlyShowAlbums ? [BaseItemDtoType.album] : const []),
+    tracks: tracks,
+    playlists: await collections(
+      !query.hasTypeScope || query.onlyShowPlaylists ? [BaseItemDtoType.playlist] : const [],
+    ),
+  );
+}
 
 /// Normalised track titles for every album whose *title* appears more than once
 /// in this result set — the only rows where a merge decision has to be made.

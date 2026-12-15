@@ -240,6 +240,23 @@ class SearchQuery {
   }
 }
 
+/// Filters locally-held items (offline search) the same way grouped search
+/// filters server results: case-insensitive name match on the free-text term,
+/// then every [SearchQuery] filter. `downloaded:false` never matches offline
+/// because every local item is downloaded by definition. Stops at [limit].
+List<BaseItemDto> searchLocalItems(Iterable<BaseItemDto> items, SearchQuery query, {int limit = 30}) {
+  if (query.downloadedFilter == false) return const [];
+  final term = query.searchTerm.toLowerCase().trim();
+  final out = <BaseItemDto>[];
+  for (final item in items) {
+    if (term.isNotEmpty && !(item.name ?? '').toLowerCase().contains(term)) continue;
+    if (!query.matches(item)) continue;
+    out.add(item);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
 /// Grouped search results, one bucket per content type.
 class SearchResults {
   const SearchResults({

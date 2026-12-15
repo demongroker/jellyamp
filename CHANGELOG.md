@@ -6,6 +6,16 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.26] - 2026-12-15
+
+### Added
+- **Search works offline.** With Offline Mode on — or when the server cannot be
+  reached — the search bar now searches your downloaded library (artists, albums,
+  tracks, playlists) instead of failing with a network error. All the power-user
+  filters still apply (`artist:`, `album:`, `track:`, `playlist:`, `year:`,
+  `genre:`, `codec:`, `bit:`, `downloaded:true`). Genres are left out while
+  offline because genre pages need the server.
+
 ## [1.2.25] - 2026-12-08
 
 ### Changed
