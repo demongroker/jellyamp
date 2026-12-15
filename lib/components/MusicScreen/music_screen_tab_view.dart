@@ -31,6 +31,7 @@ import 'new_page_error_indicator.dart';
 import 'new_page_progress_indicator.dart';
 import '../../services/scroll_state_persistence.dart';
 import '../../services/selection_model.dart';
+import '../../services/favorite_provider.dart';
 import '../../services/queue_service.dart';
 import '../../models/music_slices.dart';
 
@@ -128,6 +129,21 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
     if (mounted) setState(() => _selection = _selection.clear());
   }
 
+  /// P1 #8 bulk favorite: sets every selected track to favourite via the
+  /// existing IsFavorite notifier (server sync + offline guard handled there).
+  Future<void> _favoriteSelected() async {
+    final items = ref.read(pageControl).items ?? [];
+    final tracks = <Track>[];
+    for (final it in items) {
+      if (it is Track && _selection.contains(it.item.id.raw)) tracks.add(it);
+    }
+    if (tracks.isEmpty) return;
+    for (final track in tracks) {
+      ref.read(isFavoriteProvider(track.item).notifier).updateFavorite(true);
+    }
+    if (mounted) setState(() => _selection = _selection.clear());
+  }
+
   Widget _buildSelectionBar(BuildContext context) {
     return Material(
       elevation: 4,
@@ -146,6 +162,11 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
               icon: const Icon(TablerIcons.checks),
               tooltip: "Select all",
               onPressed: _selectAllLoaded,
+            ),
+            IconButton(
+              icon: const Icon(TablerIcons.heart),
+              tooltip: "Add to favorites",
+              onPressed: _favoriteSelected,
             ),
             IconButton(
               icon: const Icon(TablerIcons.playlist_add),
