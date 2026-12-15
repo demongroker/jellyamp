@@ -61,14 +61,11 @@ jobs:
     - name: Set up Flutter
       uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
       with:
-        # Prebuilt ARM linux builds are not provided, so build flutter from source
-        channel: master
-        flutter-version: "${{ steps.flutter-version.outputs.VERSION }}"
+        channel: 'stable'
+        flutter-version: '3.44.9'
         cache: false
         pub-cache: true
-        # Include arch as linux aarch64 include isar overriding
-        # arch can be removed later once isar aarch64 is easily available on pub.dev and overriding is not needed anymore
-        pub-cache-key: "flutter-pub-:os:-:channel:-:version:-:arch:-:hash:"
+        flutter-pub-cache-key: "flutter-pub-:os:-:channel:-:version:-:arch:-:hash:"
     
     - name: Gradle cache
       uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
@@ -160,6 +157,7 @@ jobs:
       uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
       with:
         channel: 'stable'
+        flutter-version: '3.44.9'
         cache: false
         pub-cache: true
 
@@ -345,6 +343,7 @@ jobs:
       uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
       with:
         channel: 'stable'
+        flutter-version: '3.44.9'
         cache: false
         pub-cache: true
 
