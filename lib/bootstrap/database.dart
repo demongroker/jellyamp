@@ -45,6 +45,8 @@ Future<void> setupHive() async {
     // Previous codec/bitrate/buffer, JSON per network preset id, so a preset can
     // be reverted exactly (see lib/services/network_presets.dart).
     Hive.openBox<String>("NetworkPresetBackup", path: dir.path),
+    // Remembered library sort + filters per tab, JSON per ContentType.
+    Hive.openBox<String>("SortFilterState", path: dir.path),
   ]);
 
   // If the settings box is empty, we add an initial settings value here.

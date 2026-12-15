@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_it/get_it.dart';
+import 'package:finamp/services/sort_filter_persistence.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:rxdart/rxdart.dart';
@@ -50,6 +51,7 @@ class FinampSettingsHelper {
   }
 
   static void resetTabsSettings() {
+    SortFilterPersistence.clear();
     FinampSettings finampSettingsTemp = finampSettings;
     finampSettingsTemp.tabOrder = DefaultSettings.tabOrder;
     finampSettingsTemp.showTabs = Map.fromEntries(DefaultSettings.tabOrder.map((e) => MapEntry(e, true)));

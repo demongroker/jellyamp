@@ -6,6 +6,14 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.28] - 2026-12-15
+
+### Added
+- **Remembered sort and filters**: each library tab now restores its sort order
+  and active filters (favorite, downloaded, played, genre, artist, starts-with,
+  search term) on the next app launch. Resetting tab settings clears the saved state.
+
+
 ## [1.2.27] - 2026-12-15
 
 ### Added

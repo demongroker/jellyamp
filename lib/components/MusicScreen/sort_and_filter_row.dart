@@ -16,6 +16,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../extensions/localizations.dart';
+import '../../services/sort_filter_persistence.dart';
 
 abstract class SortAndFilterController {
   SortAndFilterController._({required ContentType contentType, required SortAndFilterConfiguration startingConfig})
@@ -138,17 +139,20 @@ class StaticSortAndFilterController extends SortAndFilterController {
 class TrackingSortAndFilterController extends SortAndFilterController {
   TrackingSortAndFilterController({required super.contentType})
     : super._(
-        startingConfig: switch (contentType) {
-          ContentType.inPlaylist => ResolvedSortConfig.defaultInAlbumSort,
-          ContentType.inPerformingArtistAlbums => ResolvedSortConfig.defaultArtistAlbumSort,
-          ContentType.inAlbumArtistAlbums => ResolvedSortConfig.defaultArtistAlbumSort,
-          _ => ResolvedSortConfig.defaultSort,
-        },
+        startingConfig:
+            SortFilterPersistence.load(contentType) ??
+            switch (contentType) {
+              ContentType.inPlaylist => ResolvedSortConfig.defaultInAlbumSort,
+              ContentType.inPerformingArtistAlbums => ResolvedSortConfig.defaultArtistAlbumSort,
+              ContentType.inAlbumArtistAlbums => ResolvedSortConfig.defaultArtistAlbumSort,
+              _ => ResolvedSortConfig.defaultSort,
+            },
       );
 
   @override
   void _updateConfiguration(SortAndFilterConfiguration newConfig) {
     super._updateConfiguration(newConfig);
+    SortFilterPersistence.save(_type, newConfig);
     if (newConfig.sortBy != FinampSettingsHelper.finampSettings.tabSortBy[_type]) {
       FinampSetters.setTabSortBy(_type, newConfig.sortBy);
     }
