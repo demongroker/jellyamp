@@ -6,6 +6,15 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.31] — 2026-12-15
+
+### Added
+- Tracks tab multi-select: long-press a track to enter selection mode; tap toggles,
+  selected rows tint with a check icon, contextual bar shows count with Clear,
+  Select all (loaded pages) and Add to queue. Backed by pure `SelectionModel`
+  (toggle, anchor, range, select-all, retain-visible, clear) with unit tests.
+
+
 ## [1.2.30] - 2026-12-15
 
 ### Added
