@@ -85,6 +85,12 @@ class TrackListTile extends ConsumerWidget {
     this.highlightCurrentTrack = true,
     this.genreFilter,
     this.playbackProgress,
+
+    /// Multi-select support: when [selectionMode] is true a tap toggles
+    /// selection instead of playing, and long-press enters selection mode.
+    this.selectionMode = false,
+    this.isSelected = false,
+    this.onSelectionToggle,
   });
 
   final BaseItemDto item;
@@ -102,6 +108,9 @@ class TrackListTile extends ConsumerWidget {
   final bool highlightCurrentTrack;
   final BaseItemDto? genreFilter;
   final double? playbackProgress;
+  final bool selectionMode;
+  final bool isSelected;
+  final VoidCallback? onSelectionToggle;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -264,6 +273,9 @@ class TrackListTile extends ConsumerWidget {
       highlightCurrentTrack: highlightCurrentTrack,
       onRemoveFromList: onRemoveFromList,
       onTap: trackListTileOnTap,
+      selectionMode: selectionMode,
+      isSelected: isSelected,
+      onSelectionToggle: onSelectionToggle,
       confirmDismiss: (direction) async {
         var followUpAction =
             (direction == DismissDirection.startToEnd)
@@ -505,6 +517,9 @@ class TrackListItem extends ConsumerWidget {
   final Future<bool> Function(DismissDirection direction) confirmDismiss;
   final VoidCallback? onRemoveFromList;
   final double? playbackProgress;
+  final bool selectionMode;
+  final bool isSelected;
+  final VoidCallback? onSelectionToggle;
 
   const TrackListItem({
     super.key,
@@ -514,6 +529,9 @@ class TrackListItem extends ConsumerWidget {
     required this.onTap,
     required this.confirmDismiss,
     required this.features,
+    this.selectionMode = false,
+    this.isSelected = false,
+    this.onSelectionToggle,
     this.parentItem,
     this.queueItem,
     this.showArtists = true,
@@ -567,6 +585,9 @@ class TrackListItem extends ConsumerWidget {
         playbackProgress: playbackProgress,
         onRemoveFromList: onRemoveFromList,
         features: features,
+        selectionMode: selectionMode,
+        isSelected: isSelected,
+        onSelectionToggle: onSelectionToggle,
       ),
     );
 
@@ -595,7 +616,16 @@ class TrackListItem extends ConsumerWidget {
             ref.listenManual(finampThemeProvider(ThemeInfo(baseItem)), (_, __) {});
           },
           onLongPressStart:
-              features.contains(TrackListItemFeatures.fullyDraggable) ? null : (details) => menuCallback(),
+              features.contains(TrackListItemFeatures.fullyDraggable)
+                  ? null
+                  : (details) {
+                      if (onSelectionToggle != null) {
+                        FeedbackHelper.feedback(FeedbackType.selection);
+                        onSelectionToggle!();
+                      } else {
+                        menuCallback();
+                      }
+                    },
           onSecondaryTapDown:
               features.contains(TrackListItemFeatures.fullyDraggable) ? null : (details) => menuCallback(),
           child:
@@ -694,6 +724,9 @@ class TrackListItemTile extends ConsumerWidget {
     this.genreFilter,
     this.playbackProgress,
     this.onRemoveFromList,
+    this.selectionMode = false,
+    this.isSelected = false,
+    this.onSelectionToggle,
   });
 
   final BaseItemDto baseItem;
@@ -711,6 +744,9 @@ class TrackListItemTile extends ConsumerWidget {
   final BaseItemDto? genreFilter;
   final double? playbackProgress;
   final void Function()? onRemoveFromList;
+  final bool selectionMode;
+  final bool isSelected;
+  final VoidCallback? onSelectionToggle;
 
   static const double defaultTileHeight = 60.0;
   static const double defaultTitleGap = 10.0;
@@ -778,6 +814,15 @@ class TrackListItemTile extends ConsumerWidget {
     final tileLead = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (selectionMode)
+          Padding(
+            padding: const EdgeInsets.only(right: 4.0),
+            child: Icon(
+              isSelected ? TablerIcons.circle_check_filled : TablerIcons.circle,
+              size: 22,
+              color: isSelected ? Theme.of(context).colorScheme.primary : Theme.of(context).textTheme.bodyMedium?.color,
+            ),
+          ),
         if (features.contains(TrackListItemFeatures.listIndex) ||
             (features.contains(TrackListItemFeatures.parentIndex) && actualIndex != null))
           Padding(
@@ -1053,7 +1098,11 @@ class TrackListItemTile extends ConsumerWidget {
           horizontalTitleGap: defaultTitleGap,
           contentPadding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0.0),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(albumCoverBorderRadius)),
-          tileColor: highlightTrack ? Theme.of(context).colorScheme.surfaceContainer : Colors.transparent,
+          tileColor: isSelected
+              ? Theme.of(context).colorScheme.primary.withOpacity(0.18)
+              : highlightTrack
+              ? Theme.of(context).colorScheme.surfaceContainer
+              : Colors.transparent,
           leading: tileLead,
           title: tileTitle,
           trailing: Padding(
@@ -1134,7 +1183,7 @@ class TrackListItemTile extends ConsumerWidget {
               ],
             ),
           ),
-          onTap: onTap,
+          onTap: selectionMode ? (onSelectionToggle ?? onTap) : onTap,
         );
       },
     );

@@ -30,6 +30,9 @@ import 'item_wrapper.dart';
 import 'new_page_error_indicator.dart';
 import 'new_page_progress_indicator.dart';
 import '../../services/scroll_state_persistence.dart';
+import '../../services/selection_model.dart';
+import '../../services/queue_service.dart';
+import '../../models/music_slices.dart';
 
 // this is used to allow refreshing the music screen from other parts of the app, e.g. after deleting items from the server
 final musicScreenRefreshStream = StreamController<void>.broadcast();
@@ -81,6 +84,79 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
 
   late AutoScrollController controller;
   String? letterToSearch;
+
+  // P1 #8: multi-select state for the Tracks tab (pure SelectionModel).
+  SelectionModel _selection = const SelectionModel();
+  bool get _tracksSelectable => widget.contentType == ContentType.tracks;
+
+  void _toggleSelection(String id) {
+    setState(() => _selection = _selection.toggle(id));
+  }
+
+  void _clearSelection() {
+    setState(() => _selection = _selection.clear());
+  }
+
+  void _selectAllLoaded() {
+    final items = ref.read(pageControl).items ?? [];
+    final ids = items.whereType<Track>().map((t) => t.item.id).toList();
+    setState(() => _selection = _selection.selectAll(ids));
+  }
+
+  Future<void> _addSelectedToQueue() async {
+    final items = ref.read(pageControl).items ?? [];
+    final tracks = <BaseItemDto>[];
+    for (final it in items) {
+      if (it is Track && _selection.contains(it.item.id)) tracks.add(it.item);
+    }
+    if (tracks.isEmpty) return;
+    final queueService = GetIt.instance<QueueService>();
+    await queueService.addToQueue(
+      PlayableSlice.simple(
+        tracks,
+        QueueItemSource.rawId(
+          type: QueueItemSourceType.allTracks,
+          name: QueueItemSourceName(
+            type: QueueItemSourceNameType.preTranslated,
+            pretranslatedName: "Selected tracks",
+          ),
+          id: "selection-${DateTime.now().millisecondsSinceEpoch}",
+          contextNormalizationGain: null,
+        ),
+      ),
+    );
+    if (mounted) setState(() => _selection = _selection.clear());
+  }
+
+  Widget _buildSelectionBar(BuildContext context) {
+    return Material(
+      elevation: 4,
+      color: Theme.of(context).colorScheme.surfaceContainer,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
+        child: Row(
+          children: [
+            IconButton(
+              icon: const Icon(TablerIcons.x),
+              tooltip: "Clear selection",
+              onPressed: _clearSelection,
+            ),
+            Expanded(child: Text("${_selection.length} selected")),
+            IconButton(
+              icon: const Icon(TablerIcons.checks),
+              tooltip: "Select all",
+              onPressed: _selectAllLoaded,
+            ),
+            IconButton(
+              icon: const Icon(TablerIcons.playlist_add),
+              tooltip: "Add to queue",
+              onPressed: _addSelectedToQueue,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   Timer? timer;
 
@@ -336,7 +412,12 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
                       padding: EdgeInsets.only(right: max(0, MediaQuery.paddingOf(context).right - 20)),
                       child: CachedBuilder(
                         key: ValueKey(item.id),
-                        cacheKey: (item.id, index),
+                        cacheKey: (
+                          item.id,
+                          index,
+                          _tracksSelectable && _selection.isNotEmpty,
+                          item is Track && _selection.contains(item.item.id),
+                        ),
                         builder: (context) {
                           return AutoScrollTag(
                             key: ValueKey(index),
@@ -349,6 +430,11 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
                                     key: ValueKey(item.item.id),
                                     item: item.item,
                                     index: index,
+                                    selectionMode: _tracksSelectable && _selection.isNotEmpty,
+                                    isSelected: _tracksSelectable && _selection.contains(item.item.id),
+                                    onSelectionToggle: _tracksSelectable
+                                        ? () => _toggleSelection(item.item.id)
+                                        : null,
                                     // when the tabBar was filtered and we only have the tracks tab,
                                     // we can allow Dismiss gestures in the track list
                                     allowDismiss: widget.allowTrackGestures,
@@ -457,7 +543,7 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
             );
 
     var showFastScroller = ref.watch(finampSettingsProvider.showFastScroller);
-    return RefreshIndicator(
+    final content = RefreshIndicator(
       onRefresh: () async => _refresh(),
       child:
           showFastScroller &&
@@ -469,6 +555,13 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
                 child: tabContent,
               )
               : tabContent,
+    );
+    if (!_tracksSelectable || _selection.isEmpty) return content;
+    return Column(
+      children: [
+        _buildSelectionBar(context),
+        Expanded(child: content),
+      ],
     );
   }
 }
