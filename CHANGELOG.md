@@ -6,6 +6,16 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.32] — 2026-12-15
+
+### Added
+- Smart downloads screen (Downloads → ✨): computes a keep/expire plan from
+  downloaded albums — favourites are never removed, the rest are kept by most
+  recent added/played activity, and albums idle longer than the expiry window
+  are marked for removal. Keep-count and expiry-days persist via Hive
+  (`SmartDownloads` box); preview list and confirmed removal use the existing
+  DownloadsService.deleteDownload.
+
 ## [1.2.31] — 2026-12-15
 
 ### Added
