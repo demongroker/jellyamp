@@ -6,6 +6,14 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.29] - 2026-12-15
+
+### Added
+- **Settings search**: a search field at the top of Settings filters the list as
+  you type, matching page titles and keywords (e.g. "density", "transcode",
+  "offline", "font", "certificate"). Multiple words are AND-ed.
+
+
 ## [1.2.28] - 2026-12-15
 
 ### Added
