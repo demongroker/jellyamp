@@ -348,7 +348,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             onTap: () => Navigator.of(context).pushNamed(LogsScreen.routeName),
           ),
           const LogoutListTile(),
-        ],
     ];
     return entries;
   }
