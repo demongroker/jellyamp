@@ -105,10 +105,19 @@ class FinampUser {
   }
 }
 
+/// Library list density (P1). Stored as an int so the Hive schema stays stable.
+class LibraryDensity {
+  static const comfortable = 0;
+  static const compact = 1;
+  static const ultraCompact = 2;
+  static const values = [comfortable, compact, ultraCompact];
+}
+
 class DefaultSettings {
   // These consts are so that we can easily keep the same default for
   // FinampSettings's constructor and Hive's defaultValue.
   static const isOffline = false;
+  static const libraryDensity = LibraryDensity.comfortable;
   static const themeMode = ThemeMode.system;
   static const amoledTheme = false;
   static const Locale? locale = null;
@@ -470,6 +479,7 @@ class FinampSettings {
     this.duckOnAudioInterruption = DefaultSettings.duckOnAudioInterruption,
     this.forceAudioOffloadingOnAndroid = DefaultSettings.forceAudioOffloadingOnAndroid,
     this.verboseLogging = DefaultSettings.verboseLogging,
+    this.libraryDensity = DefaultSettings.libraryDensity,
     this.previousTracksPersistenceMode = DefaultSettings.previousTracksPersistenceMode,
     required this.homeScreenConfiguration,
     required this.gridImageSize,
@@ -968,6 +978,9 @@ class FinampSettings {
   /// release builds otherwise cap at INFO.
   @HiveField(153, defaultValue: DefaultSettings.verboseLogging)
   bool verboseLogging = DefaultSettings.verboseLogging;
+
+  @HiveField(154, defaultValue: DefaultSettings.libraryDensity)
+  int libraryDensity = DefaultSettings.libraryDensity;
 
   static Future<FinampSettings> create() async {
     final downloadLocation = await DownloadLocation.create(

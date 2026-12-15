@@ -19,6 +19,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import '../components/LayoutSettingsScreen/accent_color_selector.dart';
 import '../components/LayoutSettingsScreen/amoled_theme.dart';
 import '../components/LayoutSettingsScreen/content_view_type_dropdown_list_tile.dart';
+import '../components/LayoutSettingsScreen/library_density_dropdown_list_tile.dart';
 import '../components/LayoutSettingsScreen/show_artist_chip_image_toggle.dart';
 import '../components/LayoutSettingsScreen/show_text_on_grid_view_selector.dart';
 import '../components/LayoutSettingsScreen/theme_selector.dart';
@@ -92,6 +93,7 @@ class _LayoutSettingsScreenState extends ConsumerState<LayoutSettingsScreen> {
           const AutomaticAccentColorSelector(),
           const Divider(),
           const ContentViewTypeDropdownListTile(),
+          const LibraryDensityDropdownListTile(),
           if (ref.watch(finampSettingsProvider.contentViewType) == ContentViewType.grid) const GridImageSizeSelector(),
           const HomeScreenImageSizeSelector(),
           const ShowTextOnGridViewSelector(),

@@ -418,6 +418,7 @@ class FinampSettingsAdapter extends TypeAdapter<FinampSettings> {
         forceAudioOffloadingOnAndroid:
             fields[143] == null ? false : fields[143] as bool,
         verboseLogging: fields[153] == null ? false : fields[153] as bool,
+        libraryDensity: fields[154] == null ? 0 : (fields[154] as num).toInt(),
         previousTracksPersistenceMode:
             fields[145] == null
                 ? PreviousTracksPersistenceMode.persistent
@@ -746,7 +747,9 @@ class FinampSettingsAdapter extends TypeAdapter<FinampSettings> {
       ..writeByte(152)
       ..write(obj.deviceId)
       ..writeByte(153)
-      ..write(obj.verboseLogging);
+      ..write(obj.verboseLogging)
+      ..writeByte(154)
+      ..write(obj.libraryDensity);
   }
 
   @override

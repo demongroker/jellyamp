@@ -30,6 +30,15 @@ TextTheme jellyAmpTextTheme(TextTheme base) => base.copyWith(
   labelLarge: base.labelLarge?.copyWith(fontWeight: FontWeight.w600, letterSpacing: 0.2),
 );
 
+/// Visual density for the library density setting (comfortable / compact /
+/// ultra-compact). Applied to the MusicScreen subtree so lists tighten without
+/// touching the player or settings screens.
+VisualDensity jellyAmpLibraryDensity(int density) => switch (density) {
+  1 => const VisualDensity(horizontal: 0, vertical: -2),
+  2 => const VisualDensity(horizontal: -2, vertical: -4),
+  _ => VisualDensity.standard,
+};
+
 /// Applies the JellyAmp component system (cards/chips/buttons/inputs/sheets/
 /// lists/navigation).
 ListTileThemeData _listTileTheme(ColorScheme scheme) => ListTileThemeData(

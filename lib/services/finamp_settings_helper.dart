@@ -130,6 +130,7 @@ class FinampSettingsHelper {
     FinampSetters.setSystemAccentColor(DefaultSettings.accentColor);
     FinampSetters.setUseSystemAccentColor(DefaultSettings.useSystemAccentColor);
     FinampSetters.setContentViewType(DefaultSettings.contentViewType);
+    FinampSetters.setLibraryDensity(DefaultSettings.libraryDensity);
     finampSettingsTemp.gridImageSize = DefaultSettings.gridImageSize;
     finampSettingsTemp.homeScreenImageSize = DefaultSettings.homeScreenImageSize;
     finampSettingsTemp.showTextOnGridView = DefaultSettings.showTextOnGridView;

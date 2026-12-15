@@ -6,6 +6,15 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.27] - 2026-12-15
+
+### Added
+- **Library density setting** (Settings → Layout → Library density): Comfortable
+  (default), Compact, or Ultra-compact. It tightens list density, tile padding and
+  row spacing in the library and search lists without changing the player screen or
+  your text size.
+
+
 ## [1.2.26] - 2026-12-15
 
 ### Added

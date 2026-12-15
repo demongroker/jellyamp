@@ -10,6 +10,7 @@ import 'package:finamp/components/global_snackbar.dart';
 import 'package:finamp/components/now_playing_bar.dart';
 import 'package:finamp/l10n/app_localizations.dart';
 import 'package:finamp/models/finamp_models.dart';
+import 'package:finamp/theme/jellyamp_theme.dart';
 import 'package:finamp/models/music_models.dart';
 import 'package:finamp/services/audio_service_helper.dart';
 import 'package:finamp/services/finamp_settings_helper.dart';
@@ -278,7 +279,19 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
 
     refreshMap[sortedTabs.elementAt(_tabController!.index)] = MusicRefreshCallback();
 
-    return PopScope(
+    final density = ref.watch(finampSettingsProvider.libraryDensity);
+    final baseTheme = Theme.of(context);
+    return Theme(
+      data: baseTheme.copyWith(
+        visualDensity: jellyAmpLibraryDensity(density),
+        listTileTheme: density == LibraryDensity.comfortable
+            ? null
+            : (baseTheme.listTileTheme ?? const ListTileThemeData()).copyWith(
+                minVerticalPadding: density == LibraryDensity.ultraCompact ? 0 : 4,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
+              ),
+      ),
+      child: PopScope(
       canPop: !isSearching,
       onPopInvokedWithResult: (popped, result) {
         if (isSearching) {
@@ -489,6 +502,7 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
           },
         ),
       ),
+    ),
     );
   }
 }
