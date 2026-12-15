@@ -55,5 +55,19 @@ class SelectionModel {
     );
   }
 
+  /// Range selection: selects every id between the anchor and [id] within
+  /// [visibleIds] (inclusive), adding them to the current selection.
+  SelectionModel toggleRange(String id, List<String> visibleIds) {
+    final start = anchor == null ? -1 : visibleIds.indexOf(anchor!);
+    final end = visibleIds.indexOf(id);
+    if (start == -1 || end == -1) return toggleKeepingAnchor(id);
+    final lo = start < end ? start : end;
+    final hi = start < end ? end : start;
+    return SelectionModel(
+      ids: Set.unmodifiable({...ids, ...visibleIds.sublist(lo, hi + 1)}),
+      anchor: anchor,
+    );
+  }
+
   SelectionModel clear() => const SelectionModel();
 }

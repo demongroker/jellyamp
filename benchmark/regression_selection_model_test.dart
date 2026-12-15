@@ -41,6 +41,19 @@ void main() {
     expect(s.anchor, 'b');
   });
 
+  test('toggleRange selects the inclusive span from the anchor', () {
+    var s = const SelectionModel().toggle('b');
+    s = s.toggleRange('d', ['a', 'b', 'c', 'd', 'e']);
+    expect(s.ids, {'b', 'c', 'd'});
+    expect(s.anchor, 'b');
+  });
+
+  test('toggleRange falls back to toggle when no anchor/visible match', () {
+    var s = const SelectionModel().toggle('x');
+    s = s.toggleRange('a', ['a', 'b']);
+    expect(s.ids, {'x', 'a'});
+  });
+
   test('clear empties the selection', () {
     expect(const SelectionModel().selectAll(['a']).clear().isEmpty, isTrue);
   });
