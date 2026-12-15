@@ -26,6 +26,7 @@ import 'package:finamp/services/client_certificate_installer.dart';
 import 'package:finamp/services/finamp_settings_helper.dart';
 import 'package:finamp/services/update_checker.dart';
 import 'package:finamp/services/update_checker_provider.dart';
+import 'package:finamp/utils/settings_search.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -143,61 +144,105 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.only(bottom: 200.0),
+      body: Column(
         children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16.0, 8.0, 16.0, 8.0),
+            child: TextField(
+              onChanged: (value) => setState(() => _query = value),
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
+                hintText: AppLocalizations.of(context)!.search,
+                isDense: true,
+              ),
+            ),
+          ),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.only(bottom: 200.0),
+              children: _buildEntries(context),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _query = "";
+
+  bool _matches(String label, String keywords) => filterSettingsEntries(
+    labels: [label],
+    keywords: [
+      [keywords],
+    ],
+    query: _query,
+  ).isNotEmpty;
+
+  List<Widget> _buildEntries(BuildContext context) {
+    final entries = <Widget>[
           const OfflineModeSwitchListTile(),
           const Divider(),
+          if (_matches("homeScreenSettingsTitle", "home screen layout tabs start page shuffle recently added hide"))
           ListTile(
             leading: const Icon(TablerIcons.home),
             title: Text(AppLocalizations.of(context)!.homeScreenSettingsTitle),
             onTap: () => Navigator.of(context).pushNamed(HomeScreenSettingsScreen.routeName),
           ),
+          if (_matches("transcoding", "transcoding transcode bitrate quality codec audio format opus mp3 aac"))
           ListTile(
             leading: const Icon(Icons.compress),
             title: Text(AppLocalizations.of(context)!.transcoding),
             onTap: () => Navigator.of(context).pushNamed(TranscodingSettingsScreen.routeName),
           ),
+          if (_matches("downloadSettings", "downloads download storage offline path codec bitrate wifi"))
           ListTile(
             leading: const Icon(Icons.download),
             title: Text(AppLocalizations.of(context)!.downloadSettings),
             onTap: () => Navigator.of(context).pushNamed(DownloadsSettingsScreen.routeName),
           ),
+          if (_matches("networkSettingsTitle", "network wifi timeout buffer proxy"))
           ListTile(
             leading: const Icon(Icons.wifi),
             title: Text(AppLocalizations.of(context)!.networkSettingsTitle),
             onTap: () => Navigator.of(context).pushNamed(NetworkSettingsScreen.routeName),
           ),
+          if (_matches("audioService", "audio service player notification lockscreen headset"))
           ListTile(
             leading: const Icon(Icons.music_note),
             title: Text(AppLocalizations.of(context)!.audioService),
             onTap: () => Navigator.of(context).pushNamed(AudioServiceSettingsScreen.routeName),
           ),
+          if (_matches("playbackReportingSettingsTitle", "playback reporting server stats"))
           ListTile(
             leading: const Icon(TablerIcons.cast),
             title: Text(AppLocalizations.of(context)!.playbackReportingSettingsTitle),
             onTap: () => Navigator.of(context).pushNamed(PlaybackReportingSettingsScreen.routeName),
           ),
+          if (_matches("volumeNormalizationSettingsTitle", "volume normalization loudness gain replaygain"))
           ListTile(
             leading: const Icon(Icons.equalizer_rounded),
             title: Text(AppLocalizations.of(context)!.volumeNormalizationSettingsTitle),
             onTap: () => Navigator.of(context).pushNamed(VolumeNormalizationSettingsScreen.routeName),
           ),
+          if (_matches("interactions", "interactions gesture tap swipe long press drag"))
           ListTile(
             leading: const Icon(Icons.gesture),
             title: Text(AppLocalizations.of(context)!.interactions),
             onTap: () => Navigator.of(context).pushNamed(InteractionSettingsScreen.routeName),
           ),
+          if (_matches("layoutAndTheme", "layout theme dark mode colors density compact font"))
           ListTile(
             leading: const Icon(Icons.widgets),
             title: Text(AppLocalizations.of(context)!.layoutAndTheme),
             onTap: () => Navigator.of(context).pushNamed(LayoutSettingsScreen.routeName),
           ),
+          if (_matches("accessibility", "accessibility font size scale contrast"))
           ListTile(
             leading: const Icon(TablerIcons.accessible),
             title: Text(AppLocalizations.of(context)!.accessibility),
             onTap: () => Navigator.of(context).pushNamed(AccessibilitySettingsScreen.routeName),
           ),
+          if (_matches("selectMusicLibraries", "libraries music view selector"))
           ListTile(
             leading: const Icon(Icons.library_music),
             title: Text(AppLocalizations.of(context)!.selectMusicLibraries),
@@ -208,6 +253,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             enabled: !ref.watch(finampSettingsProvider.isOffline),
             onTap: () => Navigator.of(context).pushNamed(ViewSelector.routeName),
           ),
+          if (_matches("language", "language locale"))
           ListTile(
             leading: const Icon(Icons.language),
             title: Text(AppLocalizations.of(context)!.language),
@@ -218,12 +264,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           Divider(),
           if (Platform.isAndroid) ...[
+            if (_matches("shareApkTitle", "share apk file transfer"))
             ListTile(
               leading: const Icon(TablerIcons.share_2),
               title: Text(AppLocalizations.of(context)!.shareApkTitle),
               subtitle: Text(AppLocalizations.of(context)!.shareApkSubtitle),
               onTap: () => AppShareHelper.shareApkFile(),
             ),
+            if (_matches("shareApkServerStopTitle", "share apk server wifi transfer"))
             ListTile(
               leading: Icon(AppShareHelper.isServerRunning ? TablerIcons.wifi : TablerIcons.wifi_off),
               title: Text(
@@ -267,17 +315,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               },
             ),
           ],
+          if (_matches("serverSharingMenuButtonTitle", "server sharing"))
           ListTile(
             leading: Icon(TablerIcons.access_point),
             title: Text(AppLocalizations.of(context)!.serverSharingMenuButtonTitle),
             onTap: () => showServerSharingPanel(context: context),
           ),
+          if (_matches("quickConnectAuthorizationMenuButtonTitle", "quick connect auth"))
           ListTile(
             leading: Icon(TablerIcons.lock_bolt),
             title: Text(AppLocalizations.of(context)!.quickConnectAuthorizationMenuButtonTitle),
             onTap: () => showQuickConnectAuthorizationMenu(context: context),
           ),
           if (ClientCertificateInstaller.isSupported)
+            if (_matches("clientCertificate", "client certificate tls"))
             ListTile(
               leading: Icon(TablerIcons.certificate),
               title: Text(AppLocalizations.of(context)!.clientCertificate),
@@ -290,6 +341,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           // JAMP-003: debug/log view stays out of the normal top-bar menu but
           // remains reachable here for support and diagnostics.
+          if (_matches("Logs & diagnostics", "logs diagnostics debug bug support"))
           ListTile(
             leading: const Icon(Icons.bug_report_outlined),
             title: const Text('Logs & diagnostics'),
@@ -297,8 +349,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           const LogoutListTile(),
         ],
-      ),
-    );
+    ];
+    return entries;
   }
 }
 
