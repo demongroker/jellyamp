@@ -32,11 +32,10 @@ Last updated: 2026-12-15.
 
 ### just_audio_media_kit
 - **Upstream**: pub package `just_audio_media_kit` (fork repo doubles as the source)
-- **Pinned**: same repo, branch `feat/queue-shuffle`
+- **Pinned**: same repo, commit `8359da229d1dedb7e9547ca498afc8c416e81cec` (branch `feat/queue-shuffle` head read 2026-12-15)
 - **Why**: queue + shuffle support on desktop (Linux/Windows media_kit backend).
 - **Upstream tracking**: branch is the upstream author's own feature branch; no separate issue filed.
 - **Exit condition**: branch merged/published, then pin the released version. **waiting-upstream**
-- **Risk**: pinned to a *branch*, not a commit — a force-push changes our build. Fix later by pinning a SHA.
 
 ### media_kit_libs_windows_audio
 - **Upstream**: pub package `media_kit_libs_windows_audio` (upstream repo not confirmed in this audit)
@@ -115,8 +114,7 @@ Last updated: 2026-12-15.
 
 ## General policy
 
-- Pin a **commit SHA**, never a branch name (the one exception today is `just_audio_media_kit`'s
-  `feat/queue-shuffle` — fix when it next causes a surprise).
+- Pin a **commit SHA**, never a branch name (all pins now use SHAs).
 - Every new git pin must add an entry here the same day, with an exit condition.
 - When rebasing onto a new `finamp-app/finamp` redesign commit, re-test these first:
   - Gapless playback

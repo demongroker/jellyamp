@@ -41,7 +41,7 @@ dependencies:
   just_audio_media_kit:
     git:
       url: https://github.com/Komodo5197/just_audio_media_kit.git
-      ref: feat/queue-shuffle
+      ref: 8359da229d1dedb7e9547ca498afc8c416e81cec
 
   media_kit_libs_linux: ^1.2.1
   media_kit_libs_ios_audio: ^1.1.4
