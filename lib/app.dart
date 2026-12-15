@@ -22,6 +22,7 @@ import 'package:finamp/screens/customization_settings_screen.dart';
 import 'package:finamp/screens/downloads_location_screen.dart';
 import 'package:finamp/screens/downloads_screen.dart';
 import 'package:finamp/screens/downloads_settings_screen.dart';
+import 'package:finamp/screens/smart_downloads_screen.dart';
 import 'package:finamp/screens/genre_screen.dart';
 import 'package:finamp/screens/genre_settings_screen.dart';
 import 'package:finamp/screens/home_screen_settings_screen.dart';
@@ -292,6 +293,7 @@ class FinampApp extends ConsumerWidget {
         TranscodingSettingsScreen.routeName: (context) => const TranscodingSettingsScreen(),
         DownloadsLocationScreen.routeName: (context) => const DownloadsLocationScreen(),
         DownloadsSettingsScreen.routeName: (context) => const DownloadsSettingsScreen(),
+        SmartDownloadsScreen.routeName: (context) => const SmartDownloadsScreen(),
         AddDownloadLocationScreen.routeName: (context) => const AddDownloadLocationScreen(),
         PlaybackReportingSettingsScreen.routeName: (context) => const PlaybackReportingSettingsScreen(),
         AudioServiceSettingsScreen.routeName: (context) => const AudioServiceSettingsScreen(),

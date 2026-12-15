@@ -14,6 +14,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import '../components/Buttons/simple_button.dart';
 import '../extensions/localizations.dart';
 import 'downloads_settings_screen.dart';
+import 'smart_downloads_screen.dart';
 
 class DownloadsScreen extends StatelessWidget {
   const DownloadsScreen({super.key});
@@ -27,7 +28,16 @@ class DownloadsScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(localizations.downloads),
         leading: FinampAppBarBackButton(),
-        actions: const [SyncDownloadsButton(), RepairDownloadsButton(), DownloadErrorScreenButton()],
+        actions: [
+          IconButton(
+            tooltip: "Smart downloads",
+            icon: const Icon(TablerIcons.sparkles),
+            onPressed: () => Navigator.of(context).pushNamed(SmartDownloadsScreen.routeName),
+          ),
+          const SyncDownloadsButton(),
+          const RepairDownloadsButton(),
+          const DownloadErrorScreenButton(),
+        ],
       ),
       body: PaddedCustomScrollview(
         slivers: [

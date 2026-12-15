@@ -49,6 +49,7 @@ Future<void> setupHive() async {
     Hive.openBox<String>("SortFilterState", path: dir.path),
     // Remembered library scroll offset per tab (double per ContentType).
     Hive.openBox<double>("MusicScreenScroll", path: dir.path),
+    Hive.openBox<String>("SmartDownloads", path: dir.path),
   ]);
 
   // If the settings box is empty, we add an initial settings value here.
