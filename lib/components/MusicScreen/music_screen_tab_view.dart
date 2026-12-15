@@ -99,7 +99,7 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
 
   void _selectAllLoaded() {
     final items = ref.read(pageControl).items ?? [];
-    final ids = items.whereType<Track>().map((t) => t.item.id).toList();
+    final ids = items.whereType<Track>().map((t) => t.item.id.raw).where((id) => id.isNotEmpty).toList();
     setState(() => _selection = _selection.selectAll(ids));
   }
 
@@ -107,7 +107,7 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
     final items = ref.read(pageControl).items ?? [];
     final tracks = <BaseItemDto>[];
     for (final it in items) {
-      if (it is Track && _selection.contains(it.item.id)) tracks.add(it.item);
+      if (it is Track && _selection.contains(it.item.id.raw)) tracks.add(it.item);
     }
     if (tracks.isEmpty) return;
     final queueService = GetIt.instance<QueueService>();
@@ -416,7 +416,7 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
                           item.id,
                           index,
                           _tracksSelectable && _selection.isNotEmpty,
-                          item is Track && _selection.contains(item.item.id),
+                          item is Track && _selection.contains(item.item.id.raw),
                         ),
                         builder: (context) {
                           return AutoScrollTag(
@@ -431,9 +431,9 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
                                     item: item.item,
                                     index: index,
                                     selectionMode: _tracksSelectable && _selection.isNotEmpty,
-                                    isSelected: _tracksSelectable && _selection.contains(item.item.id),
+                                    isSelected: _tracksSelectable && _selection.contains(item.item.id.raw),
                                     onSelectionToggle: _tracksSelectable
-                                        ? () => _toggleSelection(item.item.id)
+                                        ? () => _toggleSelection(item.item.id.raw)
                                         : null,
                                     // when the tabBar was filtered and we only have the tracks tab,
                                     // we can allow Dismiss gestures in the track list
