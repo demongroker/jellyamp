@@ -6,6 +6,14 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.30] - 2026-12-15
+
+### Added
+- **Remembered scroll position**: each top-level library tab restores its scroll
+  offset on the next launch (debounced save while scrolling, flush on dispose).
+  Resetting tab settings clears the saved offsets.
+
+
 ## [1.2.29] - 2026-12-15
 
 ### Added

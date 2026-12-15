@@ -47,6 +47,8 @@ Future<void> setupHive() async {
     Hive.openBox<String>("NetworkPresetBackup", path: dir.path),
     // Remembered library sort + filters per tab, JSON per ContentType.
     Hive.openBox<String>("SortFilterState", path: dir.path),
+    // Remembered library scroll offset per tab (double per ContentType).
+    Hive.openBox<double>("MusicScreenScroll", path: dir.path),
   ]);
 
   // If the settings box is empty, we add an initial settings value here.

@@ -29,6 +29,7 @@ import 'first_page_progress_indicator.dart';
 import 'item_wrapper.dart';
 import 'new_page_error_indicator.dart';
 import 'new_page_progress_indicator.dart';
+import '../../services/scroll_state_persistence.dart';
 
 // this is used to allow refreshing the music screen from other parts of the app, e.g. after deleting items from the server
 final musicScreenRefreshStream = StreamController<void>.broadcast();
@@ -86,10 +87,12 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
   @override
   void initState() {
     controller = AutoScrollController(
+      initialScrollOffset: ScrollStatePersistence.load(widget.contentType) ?? 0.0,
       suggestedRowHeight: 72,
       viewportBoundaryGetter: () => Rect.fromLTRB(0, 0, 0, MediaQuery.paddingOf(context).bottom),
       axis: Axis.vertical,
     );
+    controller.addListener(_rememberScroll);
     _musicScreenRefreshStreamSubscription = musicScreenRefreshStream.stream.listen((_) {
       _refresh();
     });
@@ -98,6 +101,18 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
     });
 
     super.initState();
+  }
+
+  // P1: debounce-scroll memory for the tab's top-level list.
+  Timer? _scrollSaveTimer;
+
+  void _rememberScroll() {
+    if (!controller.hasClients || widget.contentType == null) return;
+    final offset = controller.offset;
+    _scrollSaveTimer?.cancel();
+    _scrollSaveTimer = Timer(const Duration(milliseconds: 400), () {
+      ScrollStatePersistence.save(widget.contentType, offset);
+    });
   }
 
   // Scrolls the list to the first occurrence of the letter in the list
@@ -206,10 +221,16 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
 
   @override
   void dispose() {
+    _scrollSaveTimer?.cancel();
+    if (controller.hasClients && widget.contentType != null) {
+      ScrollStatePersistence.save(widget.contentType, controller.offset);
+    }
+    
     _musicScreenRefreshStreamSubscription?.cancel();
     _downloadsRefreshStreamSubscription?.cancel();
     //_pagingController.dispose();
     timer?.cancel();
+    controller.removeListener(_rememberScroll);
     super.dispose();
   }
 
