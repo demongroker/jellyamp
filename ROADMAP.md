@@ -67,6 +67,17 @@ dependency-fork audit — targets **1.1**.
 
 ## P1
 
+Status (2026-12-15):
+- [ ] 8. Multi-select (bulk download / favorite / queue / playlist) — open
+- [x] 9. Compact + ultra-compact library density modes — shipped 1.2.27
+- [x] 10. Remember view / filter / sort / scroll state everywhere — sort/filter 1.2.28, scroll 1.2.30
+- [x] 11. Offline-first search — shipped 1.2.26
+- [ ] 12. Smart Downloads — open
+- [x] 13. Settings search — shipped 1.2.29
+- [ ] 14. Repo structure: rename active branch → `main`, track `upstream/redesign`; issues + labels — open (needs owner OK)
+- [x] 15. Refactor `main.dart` — already a 50-line entry point + `lib/bootstrap/` (bootstrap, database, audio, downloads, migrations, networking, platform)
+- [x] 16. Audit git dependency forks — `DEPENDENCIES.md` covers all 12 pins; all pinned to SHAs
+
 8. Multi-select (bulk download / favorite / queue / playlist)
 9. Compact + ultra-compact library density modes
 10. Remember view / filter / sort / scroll state everywhere
