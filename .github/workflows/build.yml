@@ -231,7 +231,6 @@ jobs:
         architecture: 'x64'
         # https connections currently case a crash with 3.44, so temporarily use beta instead
         channel: 'beta'
-        flutter-version: '3.44.9'
         dry-run: true
 
     - name: Set up Flutter
