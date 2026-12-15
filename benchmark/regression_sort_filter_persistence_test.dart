@@ -5,6 +5,7 @@
 //
 // Run:  flutter test benchmark/regression_sort_filter_persistence_test.dart
 import 'package:finamp/models/finamp_models.dart';
+import 'package:finamp/models/jellyfin_models.dart' show SortBy, SortOrder;
 import 'package:finamp/services/sort_filter_persistence.dart';
 import 'package:flutter_test/flutter_test.dart';
 
