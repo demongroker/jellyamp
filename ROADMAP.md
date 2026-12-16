@@ -74,7 +74,7 @@ Status (2026-12-15):
 - [x] 11. Offline-first search — shipped 1.2.26
 - [x] 12. Smart Downloads — planner + tests (earlier) + plan/evict UI screen 1.2.32
 - [x] 13. Settings search — shipped 1.2.29
-- [ ] 14. Repo structure: rename active branch → `main`, track `upstream/redesign`; issues + labels — open (needs owner OK)
+- [x] 14. Repo structure: active branch renamed `features/offline-search` → `main` (old main → `legacy-main`, default branch set to `main`, `upstream/redesign` tracked); issues + labels open
 - [x] 15. Refactor `main.dart` — already a 50-line entry point + `lib/bootstrap/` (bootstrap, database, audio, downloads, migrations, networking, platform)
 - [x] 16. Audit git dependency forks — `DEPENDENCIES.md` covers all 12 pins; all pinned to SHAs
 
