@@ -6,6 +6,13 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.34] — 2026-12-15
+
+### Added
+- Tracks-tab selection bar: bulk **Download** enqueues every selected track via
+  the existing DownloadsService.addDownload path, using the same download
+  profile/location as the single-item download dialog.
+
 ## [1.2.33] — 2026-12-15
 
 ### Added
