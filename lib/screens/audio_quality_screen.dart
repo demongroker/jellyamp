@@ -36,15 +36,17 @@ const _losslessCodecs = {'flac', 'alac', 'wav', 'ape', 'aiff', 'tta', 'wv'};
 bool _matches(BaseItemDto track, _QualityMode mode) {
   final m = track.mediaSources?.firstOrNull;
   if (m == null) return false;
+  final audio = m.mediaStreams?.firstWhereOrNull((s) => s.type == 'Audio');
+  if (audio == null) return false;
   switch (mode) {
     case _QualityMode.lossless:
-      return _losslessCodecs.contains((m.codec ?? '').toLowerCase());
+      return _losslessCodecs.contains((audio.codec ?? '').toLowerCase());
     case _QualityMode.hiRes:
-      return (m.bitDepth ?? 0) > 16 || (m.sampleRate ?? 0) > 48000;
+      return (audio.bitDepth ?? 16) > 16 || (audio.sampleRate ?? 44100) > 48000;
     case _QualityMode.bit24:
-      return (m.bitDepth ?? 0) >= 24;
+      return (audio.bitDepth ?? 0) >= 24;
     case _QualityMode.khz96:
-      return (m.sampleRate ?? 0) >= 96000;
+      return (audio.sampleRate ?? 0) >= 96000;
   }
 }
 
