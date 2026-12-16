@@ -35,6 +35,7 @@ import 'package:finamp/screens/lyrics_settings_screen.dart';
 import 'package:finamp/screens/music_screen.dart';
 import 'package:finamp/screens/network_settings_screen.dart';
 import 'package:finamp/screens/playback_history_screen.dart';
+import 'package:finamp/screens/rediscover_screen.dart';
 import 'package:finamp/screens/playback_reporting_settings_screen.dart';
 import 'package:finamp/screens/player_screen.dart';
 import 'package:finamp/screens/player_settings_screen.dart';
@@ -286,6 +287,7 @@ class FinampApp extends ConsumerWidget {
         DownloadsScreen.routeName: (context) => const DownloadsScreen(),
         ActiveDownloadsScreen.routeName: (context) => const ActiveDownloadsScreen(),
         PlaybackHistoryScreen.routeName: (context) => const PlaybackHistoryScreen(),
+        RediscoverScreen.routeName: (context) => const RediscoverScreen(),
         LogsScreen.routeName: (context) => const LogsScreen(),
         QueueRestoreScreen.routeName: (context) => const QueueRestoreScreen(),
         SettingsScreen.routeName: (context) => const SettingsScreen(),
