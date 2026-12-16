@@ -6,6 +6,13 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.38] — 2026-12-16
+
+### Added
+- **Library health** screen (Home menu → Library health): audits albums for
+  missing artwork, unknown year, and duplicate album names, with counts per
+  category and a matching album list.
+
 ## [1.2.37] — 2026-12-16
 
 ### Added

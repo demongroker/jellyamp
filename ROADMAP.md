@@ -96,7 +96,7 @@ Status (2026-12-15):
 19. Android Auto
 20. Server profiles (multi-server)
 21. Custom gesture timings
-22. Library health (missing artwork / unknown year / duplicates)
+22. Library health (missing artwork / unknown year / duplicates) — **done in 1.2.38** (Home menu → Library health)
 
 ## P3 — deliberately low priority
 
