@@ -144,6 +144,32 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
     if (mounted) setState(() => _selection = _selection.clear());
   }
 
+  /// P1 #8 bulk download: enqueues each selected track via the existing
+  /// DownloadsService.addDownload path (same profile/location logic as the
+  /// single-item download dialog, no new download machinery).
+  Future<void> _downloadSelected() async {
+    final items = ref.read(pageControl).items ?? [];
+    final tracks = <BaseItemDto>[];
+    for (final it in items) {
+      if (it is Track && _selection.contains(it.item.id.raw)) tracks.add(it.item);
+    }
+    if (tracks.isEmpty) return;
+    final downloadsService = GetIt.instance<DownloadsService>();
+    final settings = FinampSettingsHelper.finampSettings;
+    final locationId = settings.lastUsedDownloadLocationId ??
+        (settings.downloadLocationsMap.isEmpty ? null : settings.downloadLocationsMap.keys.first);
+    for (final track in tracks) {
+      final stub = await downloadsService.getTrackInfo(id: track.id);
+      if (stub == null) continue;
+      final profile = settings.shouldTranscodeDownloads == TranscodeDownloadsSetting.always
+          ? settings.downloadTranscodingProfile
+          : DownloadProfile(transcodeCodec: FinampTranscodingCodec.original);
+      profile.downloadLocationId = locationId;
+      await downloadsService.addDownload(stub: stub, transcodeProfile: profile);
+    }
+    if (mounted) setState(() => _selection = _selection.clear());
+  }
+
   Widget _buildSelectionBar(BuildContext context) {
     return Material(
       elevation: 4,
@@ -162,6 +188,11 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
               icon: const Icon(TablerIcons.checks),
               tooltip: "Select all",
               onPressed: _selectAllLoaded,
+            ),
+            IconButton(
+              icon: const Icon(TablerIcons.download),
+              tooltip: "Download",
+              onPressed: _downloadSelected,
             ),
             IconButton(
               icon: const Icon(TablerIcons.heart),
