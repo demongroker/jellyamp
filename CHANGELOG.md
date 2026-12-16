@@ -6,6 +6,13 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.33] — 2026-12-15
+
+### Added
+- Tracks-tab selection bar: bulk **Add to favorites** (heart) sets every selected
+  track to favourite through the existing IsFavorite notifier (server sync,
+  offline guard and playback-state refresh stay in one place).
+
 ## [1.2.32] — 2026-12-15
 
 ### Added

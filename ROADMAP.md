@@ -68,7 +68,7 @@ dependency-fork audit — targets **1.1**.
 ## P1
 
 Status (2026-12-15):
-- [ ] 8. Multi-select (bulk download / favorite / queue / playlist) — queue + select all/clear/range shipped 1.2.31; download/favorite/playlist bulk actions still open
+- [ ] 8. Multi-select (bulk download / favorite / queue / playlist) — queue + select all/clear/range shipped 1.2.31; bulk favorite shipped 1.2.33; bulk download and playlist still open
 - [x] 9. Compact + ultra-compact library density modes — shipped 1.2.27
 - [x] 10. Remember view / filter / sort / scroll state everywhere — sort/filter 1.2.28, scroll 1.2.30
 - [x] 11. Offline-first search — shipped 1.2.26
