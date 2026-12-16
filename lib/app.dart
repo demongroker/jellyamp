@@ -20,6 +20,7 @@ import 'package:finamp/screens/artist_settings_screen.dart';
 import 'package:finamp/screens/audio_service_settings_screen.dart';
 import 'package:finamp/screens/customization_settings_screen.dart';
 import 'package:finamp/screens/downloads_location_screen.dart';
+import 'package:finamp/screens/audio_quality_screen.dart';
 import 'package:finamp/screens/downloads_screen.dart';
 import 'package:finamp/screens/downloads_settings_screen.dart';
 import 'package:finamp/screens/smart_downloads_screen.dart';
@@ -288,6 +289,7 @@ class FinampApp extends ConsumerWidget {
         ActiveDownloadsScreen.routeName: (context) => const ActiveDownloadsScreen(),
         PlaybackHistoryScreen.routeName: (context) => const PlaybackHistoryScreen(),
         RediscoverScreen.routeName: (context) => const RediscoverScreen(),
+        AudioQualityScreen.routeName: (context) => const AudioQualityScreen(),
         LogsScreen.routeName: (context) => const LogsScreen(),
         QueueRestoreScreen.routeName: (context) => const QueueRestoreScreen(),
         SettingsScreen.routeName: (context) => const SettingsScreen(),

@@ -9,6 +9,7 @@ import 'package:finamp/l10n/app_localizations.dart';
 import 'package:finamp/menus/components/icon_button_with_semantics.dart';
 import 'package:finamp/models/finamp_models.dart';
 import 'package:finamp/models/music_models.dart';
+import 'package:finamp/screens/audio_quality_screen.dart';
 import 'package:finamp/screens/downloads_screen.dart';
 import 'package:finamp/screens/playback_history_screen.dart';
 import 'package:finamp/screens/rediscover_screen.dart';
@@ -300,6 +301,7 @@ class FinampMusicScreenHeader extends ConsumerWidget implements PreferredSizeWid
                           'downloads' => DownloadsScreen.routeName,
                           'history' => PlaybackHistoryScreen.routeName,
                           'rediscover' => RediscoverScreen.routeName,
+                          'audioquality' => AudioQualityScreen.routeName,
                           'queues' => QueueRestoreScreen.routeName,
                           _ => SettingsScreen.routeName,
                         };
@@ -312,6 +314,8 @@ class FinampMusicScreenHeader extends ConsumerWidget implements PreferredSizeWid
                           Icon(TablerIcons.clock, size: 20), SizedBox(width: 12), Text('History')])),
                         PopupMenuItem(value: 'rediscover', child: Row(children: [
                           Icon(TablerIcons.sparkles, size: 20), SizedBox(width: 12), Text('Rediscover')])),
+                        PopupMenuItem(value: 'audioquality', child: Row(children: [
+                          Icon(TablerIcons.headphones, size: 20), SizedBox(width: 12), Text('Audio quality')])),
                         PopupMenuItem(value: 'queues', child: Row(children: [
                           Icon(Icons.auto_delete_outlined, size: 20), SizedBox(width: 12), Text('Queues')])),
                         PopupMenuItem(value: 'settings', child: Row(children: [

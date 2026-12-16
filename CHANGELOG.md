@@ -6,6 +6,14 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.37] — 2026-12-16
+
+### Added
+- **Audio quality** library views (Home menu → Audio quality): filter chips for
+  Lossless (flac/alac/wav/ape/aiff/tta/wv), Hi-Res (>16-bit or >48 kHz),
+  24-bit, and 96 kHz+, reading `MediaSources` from the server; tapping a title
+  plays the filtered list.
+
 ## [1.2.36] — 2026-12-16
 
 ### Added
