@@ -6,6 +6,14 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.36] — 2026-12-16
+
+### Added
+- **Rediscover** screen (Home menu → Rediscover): three server-backed shelves —
+  Never played, Favourites not played recently, Not played in a long time —
+  using Jellyfin `IsUnplayed` / `IsFavorite` / `IsPlayed` filters sorted by
+  `SortName` / `DatePlayed`; tapping a track plays the shelf queue.
+
 ## [1.2.35] — 2026-12-15
 
 ### Added

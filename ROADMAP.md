@@ -90,7 +90,7 @@ Status (2026-12-15):
 
 ## P2
 
-16. Rediscover / Forgotten Music (not-played-in-a-year, favorites not played recently, never-played)
+16. Rediscover / Forgotten Music (not-played-in-a-year, favorites not played recently, never-played) — **done in 1.2.36** (Home menu → Rediscover)
 17. Audio-quality library views (Lossless / Hi-Res / 24-bit / 96 kHz+)
 18. Expert Mode (progressive disclosure: technical info, codec badges, advanced filters, diagnostics)
 19. Android Auto
