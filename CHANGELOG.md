@@ -6,6 +6,13 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.35] — 2026-12-15
+
+### Added
+- Tracks-tab selection bar: bulk **Add to playlist** opens the existing
+  multi-item playlist actions menu (existing playlist, new playlist, favourites)
+  with every selected track.
+
 ## [1.2.34] — 2026-12-15
 
 ### Added
