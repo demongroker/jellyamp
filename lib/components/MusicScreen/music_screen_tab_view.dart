@@ -33,6 +33,7 @@ import '../../services/scroll_state_persistence.dart';
 import '../../services/selection_model.dart';
 import '../../services/favorite_provider.dart';
 import '../../services/queue_service.dart';
+import '../../menus/playlist_actions_menu.dart';
 import '../../models/music_slices.dart';
 
 // this is used to allow refreshing the music screen from other parts of the app, e.g. after deleting items from the server
@@ -144,6 +145,19 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
     if (mounted) setState(() => _selection = _selection.clear());
   }
 
+  /// P1 #8 bulk playlist: reuses the multi-item playlist actions menu
+  /// (add to existing / new playlist / favourites) with every selected track.
+  Future<void> _addSelectedToPlaylist(BuildContext context) async {
+    final items = ref.read(pageControl).items ?? [];
+    final tracks = <BaseItemDto>[];
+    for (final it in items) {
+      if (it is Track && _selection.contains(it.item.id.raw)) tracks.add(it.item);
+    }
+    if (tracks.isEmpty) return;
+    await showPlaylistActionsMenu(context: context, items: tracks);
+    if (mounted) setState(() => _selection = _selection.clear());
+  }
+
   /// P1 #8 bulk download: enqueues each selected track via the existing
   /// DownloadsService.addDownload path (same profile/location logic as the
   /// single-item download dialog, no new download machinery).
@@ -188,6 +202,11 @@ class _MusicScreenTabViewState extends ConsumerState<MusicScreenTabView>
               icon: const Icon(TablerIcons.checks),
               tooltip: "Select all",
               onPressed: _selectAllLoaded,
+            ),
+            IconButton(
+              icon: const Icon(TablerIcons.playlist),
+              tooltip: "Add to playlist",
+              onPressed: () => _addSelectedToPlaylist(context),
             ),
             IconButton(
               icon: const Icon(TablerIcons.download),
