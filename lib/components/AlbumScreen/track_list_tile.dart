@@ -209,7 +209,12 @@ class TrackListTile extends ConsumerWidget {
     Future<void> trackListTileOnTap(bool playable) async {
       final queueService = GetIt.instance<QueueService>();
 
-      if (!playable) return;
+      if (!playable) {
+        GlobalSnackbar.message(
+          (scaffold) => "${AppLocalizations.of(scaffold)!.downloadStateNotDownloaded} — only downloaded tracks play in offline mode",
+        );
+        return;
+      }
 
       if (parentPlayable case InstantMix mix) {
         // TODO we should be handling this via slices
