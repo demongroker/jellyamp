@@ -334,24 +334,28 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
             // The mini player always sits above the bar, never underneath it.
             NowPlayingBar(),
             if (MediaQuery.sizeOf(context).width < 700)
-              NavigationBar(
-                height: 64,
-                selectedIndex: _navIndex(sortedTabs.toList(), isSearching),
-                onDestinationSelected: (index) => _onNavSelected(index, sortedTabs.toList()),
-                // Search and Shuffle are what this library is actually used for, so they
-                // are the two thumb-reachable actions. Library browsing stays in the header.
-                destinations: const [
-                  NavigationDestination(
-                    icon: Icon(Icons.home_outlined),
-                    selectedIcon: Icon(Icons.home),
-                    label: 'Home',
-                  ),
-                  NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
-                  NavigationDestination(
-                    icon: Icon(TablerIcons.arrows_shuffle),
-                    label: 'Shuffle',
-                  ),
-                ],
+              Semantics(
+                container: true,
+                label: 'Main navigation',
+                child: NavigationBar(
+                  height: 64,
+                  selectedIndex: _navIndex(sortedTabs.toList(), isSearching),
+                  onDestinationSelected: (index) => _onNavSelected(index, sortedTabs.toList()),
+                  // Search and Shuffle are what this library is actually used for, so they
+                  // are the two thumb-reachable actions. Library browsing stays in the header.
+                  destinations: const [
+                    NavigationDestination(
+                      icon: Icon(Icons.home_outlined),
+                      selectedIcon: Icon(Icons.home),
+                      label: 'Home',
+                    ),
+                    NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
+                    NavigationDestination(
+                      icon: Icon(TablerIcons.arrows_shuffle),
+                      label: 'Shuffle',
+                    ),
+                  ],
+                ),
               ),
           ],
         ),

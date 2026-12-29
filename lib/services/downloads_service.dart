@@ -356,7 +356,9 @@ class DownloadsService {
     if (_consecutiveConnectionErrors >= 10 && !_connectionMessageShown) {
       _connectionMessageShown = true;
       _downloadsLogger.info("Pausing downloads due to connection issues.");
-      if (_showConnectionMessage && !FinampSettingsHelper.finampSettings.isOffline) {
+      final lifecycle = WidgetsBinding.instance.lifecycleState;
+      final inForeground = lifecycle == null || lifecycle == AppLifecycleState.resumed;
+      if ((_showConnectionMessage || inForeground) && !FinampSettingsHelper.finampSettings.isOffline) {
         GlobalSnackbar.message((scaffold) => AppLocalizations.of(scaffold)!.connectionInterrupted);
       } else if (!FinampSettingsHelper.finampSettings.isOffline) {
         if (Platform.isAndroid) {

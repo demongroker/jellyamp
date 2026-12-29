@@ -34,6 +34,7 @@ import 'package:logging/logging.dart';
 import '../../extensions/localizations.dart';
 import '../../services/finamp_user_helper.dart';
 import '../../services/music_providers.dart';
+import '../../utils/shelf_error.dart';
 
 final _homeScreenLogger = Logger("HomeScreen");
 
@@ -307,16 +308,30 @@ class HomeScreenSectionContent extends ConsumerWidget {
         return _buildHorizontalSkeletonLoader(ref);
       } else if (pageState.error != null) {
         _homeScreenLogger.severe("Error loading items: ${pageState.error}", pageState.error);
-        return Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          spacing: 30,
+        final cause = describeShelfError(pageState.error);
+        return Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 16,
+          runSpacing: 4,
           children: [
+            if (cause.isNotEmpty)
+              Text(cause, style: Theme.of(context).textTheme.bodySmall, textAlign: TextAlign.center),
             Text(context.l10n.errorLoadingItems, maxLines: 1),
             CTASmall(
               icon: TablerIcons.refresh,
               text: context.l10n.retry,
               onPressed: () {
                 ref.read(pagedContentProvider(displayable).notifier).retry();
+              },
+            ),
+            CTASmall(
+              icon: TablerIcons.refresh,
+              text: 'Retry all',
+              onPressed: () {
+                for (final section in ref.read(finampSettingsProvider.homeScreenConfiguration).sections) {
+                  ref.invalidate(resolveSectionProvider(section));
+                }
               },
             ),
           ],

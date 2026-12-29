@@ -380,7 +380,10 @@ class FinampMusicScreenHeader extends ConsumerWidget implements PreferredSizeWid
           ),
         ),
         if (!backButtonInsteadOfTabs)
-          TabBar(
+          Semantics(
+            container: true,
+            label: 'Library views',
+            child: TabBar(
             controller: tabController,
             indicator: BoxDecoration(borderRadius: BorderRadius.circular(8.0), color: activeTabBackgroundColor),
             indicatorPadding: EdgeInsets.zero,
@@ -472,6 +475,7 @@ class FinampMusicScreenHeader extends ConsumerWidget implements PreferredSizeWid
                 }).toList(),
             isScrollable: true,
             tabAlignment: TabAlignment.start,
+          ),
           ),
       ],
     );
