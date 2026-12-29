@@ -382,6 +382,7 @@ class FinampMusicScreenHeader extends ConsumerWidget implements PreferredSizeWid
         if (!backButtonInsteadOfTabs)
           Semantics(
             container: true,
+            explicitChildNodes: true,
             label: 'Library views',
             child: TabBar(
             controller: tabController,

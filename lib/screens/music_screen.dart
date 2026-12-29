@@ -336,6 +336,7 @@ class _MusicScreenState extends ConsumerState<MusicScreen> with TickerProviderSt
             if (MediaQuery.sizeOf(context).width < 700)
               Semantics(
                 container: true,
+                explicitChildNodes: true,
                 label: 'Main navigation',
                 child: NavigationBar(
                   height: 64,
