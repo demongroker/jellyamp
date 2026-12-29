@@ -6,6 +6,13 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.40] — 2026-12-29
+
+### Fixed
+- **Screen reader**: the "Library views" and "Main navigation" labels are now
+  explicit semantics containers with `explicitChildNodes`, so they stay separate
+  nodes instead of merging into the screen's root node.
+
 ## [1.2.39] — 2026-12-29
 
 ### Fixed
