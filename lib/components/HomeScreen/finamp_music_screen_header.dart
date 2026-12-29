@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:finamp/components/MusicScreen/item_wrapper.dart';
 import 'package:finamp/components/finamp_app_bar_back_button.dart';
+import 'package:finamp/components/HomeScreen/offline_mode_menu_row.dart';
 import 'package:finamp/components/finamp_icon.dart';
 import 'package:finamp/extensions/color_extensions.dart';
 import 'package:finamp/l10n/app_localizations.dart';
@@ -309,20 +310,26 @@ class FinampMusicScreenHeader extends ConsumerWidget implements PreferredSizeWid
                         };
                         Navigator.of(context).pushNamed(route);
                       },
-                      itemBuilder: (context) => const [
-                        PopupMenuItem(value: 'downloads', child: Row(children: [
+                      itemBuilder: (context) => [
+                        const PopupMenuItem(
+                          enabled: false,
+                          padding: EdgeInsets.symmetric(horizontal: 12.0),
+                          child: OfflineModeMenuRow(),
+                        ),
+                        const PopupMenuDivider(),
+                        PopupMenuItem(value: 'downloads', child: Row(children: const [
                           Icon(Icons.file_download_outlined, size: 20), SizedBox(width: 12), Text('Downloads')])),
-                        PopupMenuItem(value: 'history', child: Row(children: [
+                        PopupMenuItem(value: 'history', child: Row(children: const [
                           Icon(TablerIcons.clock, size: 20), SizedBox(width: 12), Text('History')])),
-                        PopupMenuItem(value: 'rediscover', child: Row(children: [
+                        PopupMenuItem(value: 'rediscover', child: Row(children: const [
                           Icon(TablerIcons.sparkles, size: 20), SizedBox(width: 12), Text('Rediscover')])),
-                        PopupMenuItem(value: 'audioquality', child: Row(children: [
+                        PopupMenuItem(value: 'audioquality', child: Row(children: const [
                           Icon(TablerIcons.headphones, size: 20), SizedBox(width: 12), Text('Audio quality')])),
-                        PopupMenuItem(value: 'libraryhealth', child: Row(children: [
+                        PopupMenuItem(value: 'libraryhealth', child: Row(children: const [
                           Icon(TablerIcons.activity_heartbeat, size: 20), SizedBox(width: 12), Text('Library health')])),
-                        PopupMenuItem(value: 'queues', child: Row(children: [
+                        PopupMenuItem(value: 'queues', child: Row(children: const [
                           Icon(Icons.auto_delete_outlined, size: 20), SizedBox(width: 12), Text('Queues')])),
-                        PopupMenuItem(value: 'settings', child: Row(children: [
+                        PopupMenuItem(value: 'settings', child: Row(children: const [
                           Icon(Icons.settings_outlined, size: 20), SizedBox(width: 12), Text('Settings')])),
                       ],
                     ),

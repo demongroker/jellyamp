@@ -6,6 +6,13 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.41] — 2026-12-29
+
+### Added
+- **Offline mode** switch at the top of the More (3-dot) menu, with the same
+  behaviour as the Settings switch (pauses auto-offline, keeps the queue-reload
+  prompt).
+
 ## [1.2.40] — 2026-12-29
 
 ### Fixed
