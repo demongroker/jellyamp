@@ -6,6 +6,21 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.39] — 2026-12-29
+
+### Fixed
+- **Home shelves**: the real failure cause now shows under a failed shelf
+  ("Server unreachable — Cloudflare tunnel is down (1033)", timeout, expired
+  sign-in, or "Server error — HTTP n"), with a **Retry all** action that refetches
+  every configured section.
+- **Download-interrupted snackbar**: the short foreground message is chosen from
+  the live app lifecycle, so the long background wording only appears when the app
+  is actually in the background.
+
+### Changed
+- **Screen reader**: the top tab strip is announced as "Library views" and the
+  bottom bar as "Main navigation", so the two Home tabs are distinguishable.
+
 ## [1.2.38] — 2026-12-16
 
 ### Added
