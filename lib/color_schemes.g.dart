@@ -113,7 +113,17 @@ ColorScheme getColorScheme(Color? color, Brightness brightness, bool amoledTheme
   }
 
   if (amoledTheme && brightness == Brightness.dark) {
-    scheme = scheme.copyWith(background: const Color(0xFF000000), surface: const Color(0xFF000000));
+    // True black page + cards; containers lift by a hair instead of the navy tones.
+    scheme = scheme.copyWith(
+      background: const Color(0xFF000000),
+      surface: const Color(0xFF000000),
+      surfaceContainerLowest: const Color(0xFF000000),
+      surfaceContainerLow: const Color(0xFF08080A),
+      surfaceContainer: const Color(0xFF0E0E10),
+      surfaceContainerHigh: const Color(0xFF141416),
+      surfaceContainerHighest: const Color(0xFF18181B),
+      surfaceVariant: const Color(0xFF121214),
+    );
   }
 
   return scheme;

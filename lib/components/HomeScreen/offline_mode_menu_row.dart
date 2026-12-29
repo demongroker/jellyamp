@@ -1,5 +1,4 @@
 import 'package:finamp/components/MusicScreen/offline_mode_switch_list_tile.dart';
-import 'package:finamp/models/finamp_models.dart';
 import 'package:finamp/services/finamp_settings_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

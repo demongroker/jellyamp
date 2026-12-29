@@ -14,9 +14,9 @@ const double jSpaceLg = 16;
 const double jSpaceXl = 24;
 const double jSpaceXxl = 32;
 
-// Radius scale: artwork 8, card 12, panel 16, sheet 20.
+// Radius scale: artwork 8, card/panel 16, sheet 20.
 const double jRadiusArtwork = 8;
-const double jRadiusCard = 12;
+const double jRadiusCard = 16;
 const double jRadiusPanel = 16;
 const double jRadiusSheet = 20;
 

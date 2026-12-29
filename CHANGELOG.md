@@ -6,6 +6,15 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.42] — 2026-12-29
+
+### Changed
+- **One accent, calmer home**: the purple→pink→orange Shuffle All block is now a
+  compact `Shuffle all` pill on the theme accent; 16 dp radius scale.
+- **AMOLED by default** for fresh installs, and the AMOLED scheme now blacks out the
+  container levels too (not just page/surface).
+- **Offline banner pushes content down** instead of floating over the header title.
+
 ## [1.2.41] — 2026-12-29
 
 ### Added

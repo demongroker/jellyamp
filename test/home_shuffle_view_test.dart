@@ -16,7 +16,7 @@ void main() {
     )));
 
     expect(find.text('Search songs, artists, albums'), findsOneWidget);
-    expect(find.text('SHUFFLE ALL'), findsOneWidget);
+    expect(find.text('Shuffle all'), findsOneWidget);
     expect(find.text('Music'), findsOneWidget);
     expect(find.text('Karaoke'), findsOneWidget);
     expect(find.text('Browse'), findsOneWidget);
@@ -30,7 +30,7 @@ void main() {
       onShuffleAll: () => taps++,
     )));
 
-    await tester.tap(find.text('SHUFFLE ALL'));
+    await tester.tap(find.text('Shuffle all'));
     await tester.pump();
     expect(taps, 1);
   });

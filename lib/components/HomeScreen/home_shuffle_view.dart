@@ -97,8 +97,8 @@ class HomeShuffleView extends StatelessWidget {
           ),
           const SizedBox(height: 20),
 
-          // Huge SHUFFLE ALL.
-          _GradientShuffleButton(onTap: onShuffleAll),
+          // Compact shuffle-all pill (single accent, no gradient).
+          _ShuffleAllPill(onTap: onShuffleAll),
           const SizedBox(height: 16),
 
           // Quick shuffle chips, one per library.
@@ -141,8 +141,8 @@ class HomeShuffleView extends StatelessWidget {
   }
 }
 
-class _GradientShuffleButton extends StatelessWidget {
-  const _GradientShuffleButton({this.onTap});
+class _ShuffleAllPill extends StatelessWidget {
+  const _ShuffleAllPill({this.onTap});
 
   final VoidCallback? onTap;
 
@@ -152,38 +152,23 @@ class _GradientShuffleButton extends StatelessWidget {
     return Semantics(
       button: true,
       label: 'Shuffle all',
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(20),
-          child: Container(
-            height: 84,
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFF7A1FA2), Color(0xFFD81B60), Color(0xFFFF7043)],
-              ),
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.shuffle, color: theme.colorScheme.onPrimary, size: 40),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Text(
-                    'SHUFFLE ALL',
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      color: theme.colorScheme.onPrimary,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.2,
-                    ),
-                  ),
-                ),
-                Icon(Icons.play_arrow, color: theme.colorScheme.onPrimary, size: 36),
-              ],
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: FilledButton.icon(
+          onPressed: onTap,
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(0, 44),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            backgroundColor: theme.colorScheme.primary,
+            foregroundColor: theme.colorScheme.onPrimary,
+          ),
+          icon: const Icon(Icons.shuffle, size: 20),
+          label: Text(
+            'Shuffle all',
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: theme.colorScheme.onPrimary,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ),

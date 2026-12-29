@@ -64,18 +64,31 @@ class ConnectivityStatusIndicator extends ConsumerWidget {
 /// wraps the current builder and layers the indicator on top; it does not
 /// change the shell's behavior.
 Widget buildAppWithConnectivityIndicator(BuildContext context, Widget? widget) {
-  return Directionality(
-    textDirection: TextDirection.ltr,
-    child: Stack(
-      children: [
-        buildPlayerSplitScreenScaffold(context, widget),
-        const Positioned(
-          top: 0,
-          left: 0,
-          right: 0,
-          child: SafeArea(bottom: false, minimum: EdgeInsets.only(top: jSpaceSm), child: ConnectivityStatusIndicator()),
-        ),
-      ],
-    ),
+  // The pill pushes the app down for as long as we are not online instead of
+  // floating over the header: the old Stack/Positioned overlay covered the
+  // screen title and the first tab row while the banner was up.
+  return Consumer(
+    builder: (context, ref, _) {
+      final online = ref.watch(connectivityStateProvider) == ConnectivityState.online;
+      final shell = buildPlayerSplitScreenScaffold(context, widget);
+      return Directionality(
+        textDirection: TextDirection.ltr,
+        child: online
+            ? shell
+            : Column(
+                children: [
+                  ColoredBox(
+                    color: Theme.of(context).colorScheme.surface,
+                    child: const SafeArea(
+                      bottom: false,
+                      minimum: EdgeInsets.only(top: jSpaceSm, bottom: jSpaceXs),
+                      child: ConnectivityStatusIndicator(),
+                    ),
+                  ),
+                  Expanded(child: shell),
+                ],
+              ),
+      );
+    },
   );
 }

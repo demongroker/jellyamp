@@ -119,7 +119,7 @@ class DefaultSettings {
   static const isOffline = false;
   static const libraryDensity = LibraryDensity.comfortable;
   static const themeMode = ThemeMode.system;
-  static const amoledTheme = false;
+  static const amoledTheme = true;
   static const Locale? locale = null;
 
   /// JellyAmp default: gold (navy + gold house brand).
