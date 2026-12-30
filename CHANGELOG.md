@@ -6,6 +6,13 @@ Tags are semver (`vX.Y.Z`) — the in-app update checker parses them.
 
 ## [Unreleased]
 
+## [1.2.43] — 2026-12-29
+
+### Changed
+- **New logo**: j-wave mark (white J + sky-blue wave) for launcher, adaptive icon,
+  monochrome layer, splash and in-app icon; near-black #0A0A0A background.
+- **AMOLED containers flattened** to #0A0A0A (now-playing card no longer reads ~#141416).
+
 ## [1.2.42] — 2026-12-29
 
 ### Changed
